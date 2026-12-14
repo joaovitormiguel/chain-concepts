@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chain knows ___ · word bank and roulette studies · Champion Digital Media</title>
+<style>
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-Bold.ttf');font-weight:700}
+:root{
+  --ink:#141414;--cream:#F7F3E9;--amber:#F9AC24;--line:rgba(20,20,20,.14);--mute:rgba(20,20,20,.6);
+  --plum:#421f30;--plum2:#612e47;--deep:#2c1422;--night:#1c0d14;
+  --gold:#f4a940;--goldhi:#f7b85e;--gtop:#f5b151;--gbot:#f29718;--gtint:#fdf3e2;--gtext:#8a560b;--live:#34c759;
+  --display:'podium-sharp-variable','PODIUM Sharp','Podium Sharp','Azeret Mono',ui-monospace,monospace;
+  --mono:'Azeret Mono',ui-monospace,monospace;
+  --chain:'eloquiaDisplay','Avenir Next','Avenir','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream);color:var(--ink);font:400 14px/1.62 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 clamp(20px,4vw,60px)}
+.display{font-family:var(--display);font-style:italic;font-weight:800;line-height:.9;letter-spacing:-.005em}
+section{padding-top:clamp(80px,10vw,140px)}
+h1.display{font-size:clamp(64px,9.6vw,158px)}
+h2.display{font-size:clamp(48px,6.4vw,104px)}
+p{max-width:66ch}
+.lede{font-size:15px;line-height:1.65;margin-top:28px}
+.mute{color:var(--mute)}
+.hl{background:linear-gradient(transparent 60%,var(--amber) 60%,var(--amber) 90%,transparent 90%);padding:0 .04em}
+h4{font:600 11px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+.topbar{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,52px)}
+.topline{border-top:1.5px solid var(--ink);padding-top:16px}
+
+/* stages */
+.stage{position:relative;overflow:hidden;border-radius:6px;container-type:size;background:var(--plum);color:#fff;font-family:var(--chain);isolation:isolate;aspect-ratio:16/9}
+.stage .canvas{position:absolute;inset:0}
+.stage .tag{position:absolute;left:14px;bottom:12px;z-index:9;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.stage .replay{position:absolute;right:12px;bottom:8px;z-index:9;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 12px;cursor:pointer}
+.h{font-family:var(--chain);font-weight:600;letter-spacing:-.045em;line-height:.98}
+.g{color:var(--gold)}
+.study{margin-top:56px}
+.study-head{display:grid;grid-template-columns:minmax(90px,150px) 1fr 1fr;gap:clamp(20px,3vw,44px);align-items:start;margin-bottom:22px}
+.study-head .n{font-size:clamp(64px,8vw,120px);color:transparent;-webkit-text-stroke:1.5px var(--ink);line-height:.8}
+.study-head h3{font:600 30px/1.05 var(--chain);letter-spacing:-.03em;margin-bottom:10px}
+
+/* card module */
+.k{position:absolute;left:50%;top:50%;width:var(--L);height:calc(var(--L)*.75);margin:calc(var(--L)*-.375) 0 0 calc(var(--L)*-.5);border-radius:calc(var(--L)*.157);background:linear-gradient(180deg,var(--gtop),var(--gbot));box-shadow:0 0 0 calc(var(--L)*.087) var(--ring,var(--deep));transform-origin:50% 50%}
+.k.p2{background:var(--plum2)}
+.k.t{display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--L)*.085) calc(var(--L)*.095);color:var(--night);overflow:hidden;text-align:left}
+.k.t i{font:500 calc(var(--L)*.056)/1.15 var(--mono);font-style:normal;letter-spacing:.06em;opacity:.62;text-transform:uppercase}
+.k.t b{font:600 calc(var(--L)*.16)/1.02 var(--chain);letter-spacing:-.035em}
+.tile{display:inline-block;background:linear-gradient(180deg,var(--gtop),var(--gbot));color:var(--night);border-radius:.16em;padding:.02em .2em .08em;line-height:1.06}
+.cap{position:absolute;font:500 1.15cqw/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+
+/* 1 reel */
+.rl-h{position:absolute;left:6cqw;top:25.1cqw;font-size:6cqw;color:#fff}
+.rl-vp{position:absolute;left:43.5cqw;top:0;width:52cqw;height:100%;perspective:95cqw;perspective-origin:0% 50%}
+.rl-ring{position:absolute;left:0;top:50%;width:100%;height:0;transform-style:preserve-3d}
+.rl-face{position:absolute;left:0;top:-4.6cqw;height:9.2cqw;padding:0 1.6cqw .5cqw;display:flex;align-items:center;border-radius:1.1cqw;background:linear-gradient(180deg,var(--gtop),var(--gbot));color:var(--night);font:600 6cqw/1 var(--chain);letter-spacing:-.045em;backface-visibility:hidden;white-space:nowrap}
+.rl-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--plum) 10%,rgba(66,31,48,.55) 30%,rgba(66,31,48,0) 41%,rgba(66,31,48,0) 59%,rgba(66,31,48,.55) 70%,var(--plum) 90%)}
+
+/* 2 carousel */
+.cr-h{position:absolute;left:0;right:0;top:5.4cqw;text-align:center;font-size:4.4cqw;color:#fff}
+.cr-vp{position:absolute;inset:0;perspective:120cqw;perspective-origin:50% 44%}
+.cr-ring{position:absolute;left:50%;top:31cqw;width:0;height:0;transform-style:preserve-3d}
+.cr-ring .k{backface-visibility:hidden;--ring:transparent;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.28)}
+
+/* 3 sum */
+.sm-h{position:absolute;left:6cqw;top:17.4cqw;font-size:5.6cqw;color:#fff}
+.sm-wrap{position:absolute;left:6cqw;top:24cqw;perspective:60cqw}
+.sm-tile{font:600 5.6cqw/1.1 var(--chain);letter-spacing:-.045em;transform-origin:50% 50%}
+.sm-iso{position:absolute;left:70cqw;top:35cqw;width:0;height:0;transform:rotateX(60deg) rotateZ(-38deg);transform-style:preserve-3d}
+.sm-iso .k{--ring:transparent;box-shadow:0 0 0 .12cqw rgba(28,13,20,.35)}
+
+/* word bank */
+.bank{margin-top:40px;border-top:1.5px solid var(--ink)}
+.brow{display:grid;grid-template-columns:230px 1.15fr 1.25fr 1.2fr;gap:clamp(18px,2.6vw,40px);padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.brow .st{font:600 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.brow .wd{font:600 30px/1.05 var(--chain);letter-spacing:-.035em}
+.brow .wd .tile{font-size:30px}
+.brow .alt{font-size:12px;margin-top:12px;color:var(--mute)}
+.brow .alt b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;border:1px solid var(--ink);border-radius:99px;padding:3px 10px}
+.lines{list-style:none}
+.lines li{font:600 17px/1.25 var(--chain);letter-spacing:-.02em;padding:6px 0;border-bottom:1px solid var(--line)}
+.lines li:last-child{border:0}
+.seed{font-size:12.5px;line-height:1.6}
+.seed b{display:block;font:600 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
+.seed p+b{margin-top:14px}
+
+/* objects */
+.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.obj{position:relative;aspect-ratio:5/4;border-radius:4px;overflow:hidden;background:var(--deep)}
+.obj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.o3{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
+.o3.iso{transform:rotateX(60deg) rotateZ(-38deg)}
+.o3 .k{--ring:var(--deep)}
+figure figcaption{font:500 11px/1.45 var(--mono);color:var(--mute);margin-top:10px}
+figure figcaption b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+footer.wrap{margin-top:clamp(80px,10vw,140px);padding:28px 0 40px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between;gap:24px}
+@media (max-width:980px){.cols3,.study-head,.brow{grid-template-columns:1fr}.objs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="topbar"><span>Champion Digital Media · <a href="index.html">← back to the board</a></span><span>For Chain · concept study · Dec 2026</span></div>
+  <div style="padding-top:clamp(40px,6vw,90px)">
+    <h1 class="display">Chain <span class="hl">knows</span> ___.</h1>
+    <p class="lede">The roulette idea, pushed further. First, three ways to spin it that only Chain could do, all built from the logo's cards and all prototyped live. Then the word bank: what goes in the blank, at three levels, for each of the six things Jared pulled from the site. Last, six card objects, rendered.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="spin">
+  <h2 class="display">Three ways to spin it.</h2>
+  <p class="lede">A classic word roulette swaps text in place. These swap <i>cards</i>, because the cards are Chain's. Each runs in two gears: a fast blur of freight specifics (it knows a lot), then the six stages one at a time (it knows the whole load), then it lands on freight.</p>
+
+  <div class="study">
+    <div class="study-head">
+      <div class="n display">A</div>
+      <div><h3>The reel</h3><p>The classic roulette, made physical. The swap words are gold tiles on a drum, like a rolodex or a slot reel, turning in real depth. Closest to what you described, and the easiest to cut down to 6 seconds.</p></div>
+      <div><h4>Use it for</h4><p>Social cutdowns, the end tag on every video, a looping hero on the site.</p></div>
+    </div>
+    <div class="stage" data-motion="reel"><div class="canvas"></div><span class="tag">Study A · The reel · 12s</span><button class="replay">Replay</button></div>
+  </div>
+
+  <div class="study">
+    <div class="study-head">
+      <div class="n display">B</div>
+      <div><h3>The carousel</h3><p>Straight from your Pinterest board: cards orbiting in space, one facing front. Each card is a thing Chain knows. Slower and more premium than the reel, and each card can carry more than a word (a stat, a screenshot, a photo).</p></div>
+      <div><h4>Use it for</h4><p>The homepage "what Chain automates" section, a trade-show loop, a carousel post that mirrors the animation.</p></div>
+    </div>
+    <div class="stage" data-motion="carousel" style="background:var(--deep)"><div class="canvas"></div><span class="tag">Study B · The carousel · 11s</span><button class="replay">Replay</button></div>
+  </div>
+
+  <div class="study">
+    <div class="study-head">
+      <div class="n display">C</div>
+      <div><h3>The sum</h3><p>The one with an idea in it. The words don't replace each other. They pile up, card on card, and the stack compresses into one word. Sourcing plus booking plus tracking plus communication plus exceptions plus paperwork <i>is</i> freight.</p></div>
+      <div><h4>Use it for</h4><p>The launch film and the brand-level story. It also explains the product in one move: six jobs, one platform.</p></div>
+    </div>
+    <div class="stage" data-motion="sum" style="background:var(--night)"><div class="canvas"></div><span class="tag">Study C · The sum · 10s</span><button class="replay">Replay</button></div>
+  </div>
+
+  <div class="study" id="three">
+    <div class="study-head">
+      <div class="n display">D</div>
+      <div><h3>Three beats</h3><p>The spoken version. On stage Chain's own pitch is three pillars, not six: communication, booking, tracking. So this is the reel with no blur and no list. Three hard stops, then freight. It fits in six seconds and matches how their sales team already tells it.</p></div>
+      <div><h4>Use it for</h4><p>Six-second bumpers, the end tag, anything a salesperson will stand next to. Keep the six-beat versions for long form and the site.</p></div>
+    </div>
+    <div class="stage" data-motion="three" style="background:var(--deep)"><div class="canvas"></div><span class="tag">Study D · Three beats · 6s</span><button class="replay">Replay</button></div>
+  </div>
+
+  <div class="cols3" style="margin-top:56px">
+    <div class="topline"><h4>Not built yet, worth a look</h4><p><b>Split-flap board.</b> The words flap in like a departures board at a terminal. Loud, mechanical, very freight.</p></div>
+    <div class="topline"><h4>&nbsp;</h4><p><b>Load board scroll.</b> The blank is a row on a load board, scrolling fast, and Chain's highlight locks on one.</p></div>
+    <div class="topline"><h4>&nbsp;</h4><p><b>The thread.</b> The word is typed and deleted like a text to a driver, with the typing dots. Small, human, good for stories.</p></div>
+  </div>
+</section>
+
+<section id="bank">
+  <h2 class="display">What goes in the blank.</h2>
+  <div class="cols3" style="margin-top:8px">
+    <p class="lede"><b>The six.</b> Jared's pick, straight from Chain's own tabs. They give the roulette its structure, and they're the slow gear.</p>
+    <p class="lede"><b>Say it like a broker.</b> "Exception resolution" and "documentation" are product words. On a billboard, brokers say "plan B" and "paperwork." Both sets are below.</p>
+    <p class="lede"><b>Chain or Autopilot?</b> Your note says "Chain knows," Jesse's line says "Autopilot knows." Everything here works with either. Worth settling at lunch.</p>
+  </div>
+  <div class="bank" id="bankRows"></div>
+</section>
+
+<section id="objects">
+  <h2 class="display">Six card objects.</h2>
+  <p class="lede">One object per thing Chain knows, each built from the same card, the way your reference set builds a bell, a stack and a ring from one green tile. Rendered as anodized gold and plum on a plum surface, they work as a set of icons, section headers and carousel covers. First takes, except the lock, which is a second take: the first came back as three bars instead of two cards.</p>
+  <div class="objs" id="objs"></div>
+</section>
+
+</main>
+<footer class="wrap">
+  <span>Concept study for discussion. Type is Avenir Next standing in for Eloquia. Lines are draft copy; capability claims need Chain to confirm.</span>
+  <span>Dec 2026</span>
+</footer>
+
+<script>
+const BANK=[
+ {n:'01',stage:'Source',word:'sourcing.',broker:'capacity',proof:'Your carriers first. The board last.',
+  fast:['backhauls','deadhead','lanes','your carrier network','load boards','MC numbers','vetting','dry van, reefer, flatbed','who ran this lane last'],
+  lines:["Chain knows who's empty in Dallas.","Chain knows your carriers come first.","Chain knows the board is the last resort."],
+  seed:"An empty trailer, doors open, at dusk. A truck heading home with nothing on it. A carrier's phone lighting up on the dash.",
+  obj:['The hand','A fan of cards with one pulled forward: the right carrier, picked.']},
+ {n:'02',stage:'Book',word:'booking.',broker:'the rate',proof:'Inside your rate rules, every time.',
+  fast:['rate cons','spot rates','counteroffers','your guardrails','tenders','carrier packets','insurance certs','double brokering','$1,800'],
+  lines:["Chain knows $1,800 is inside your rules.","Chain knows when to counter.","Chain knows a double broker when it sees one."],
+  seed:"A rate con on a dashboard, signed. Two phones, one deal. The handshake that's now a text.",
+  obj:['The lock','Two cards locking together. It is the logo, and it is the deal.']},
+ {n:'03',stage:'Track',word:'tracking.',broker:'where it is',proof:'The 2:14 AM check call, handled.',
+  fast:['check calls','ETAs','ELDs','mile markers','geofences','loaded and rolling','appointment windows','hours of service'],
+  lines:["Chain knows it's 2 AM.","Chain knows the ETA before the shipper asks.","Chain knows \"five minutes out\" can mean forty."],
+  seed:"Mile markers at night. Chevron signs flaring in headlights (already rendered: frame D). A dash glowing in a dark cab.",
+  obj:['The lane','Cards in a line like stepping stones, one lit: where the load is now.']},
+ {n:'04',stage:'Communicate',word:'communication.',broker:'who to tell',proof:"One thread per load, in the driver's language.",
+  fast:['texts','emails','shipper updates','one thread per load','Spanish','after hours','the dispatcher\'s name','share links'],
+  lines:["Chain knows who to tell.","Chain knows Spanish.","Chain knows the shipper hates surprises."],
+  seed:"A driver's thumb mid-reply (already rendered: frame B). A headset left on an empty desk. Two phones lit across a truck stop.",
+  obj:['The thread','Two cards leaning toward each other like speech bubbles, mid-conversation.']},
+ {n:'05',stage:'Resolve',word:'exceptions.',broker:'plan B',proof:'Caught early. Fixed, or handed to you.',
+  fast:['detention','layovers','breakdowns','TONUs','missed appointments','reschedules','reefer alarms','weather','lumpers'],
+  lines:["Chain knows plan B.","Chain knows a 6 AM appointment won't wait.","Chain knows when to call you."],
+  seed:"Hazard triangles on a wet shoulder. A dock door with the red light on. A reefer display reading two degrees too warm.",
+  obj:['The catch','A row of cards with one knocked out of line, lifted and put right.']},
+ {n:'06',stage:'Collect',word:'paperwork.',broker:'paperwork',proof:'POD at the dock, read and filed.',
+  fast:['BOLs','PODs','seal numbers','lumper receipts','scale tickets','accessorials','signatures','invoices'],
+  lines:["Chain knows the POD is the paycheck.","Chain knows the seal number matters.","Chain knows lumper receipts go missing."],
+  seed:"A clipboard on a dock plate. A phone photographing a BOL. A seal on trailer doors, close enough to read.",
+  obj:['The stack','A clean stack of cards, squared up, the top one gold: closed out.']},
+];
+const STAGE_WORDS={ '01':'sourcing','02':'booking','03':'tracking','04':'communication','05':'exception resolution','06':'documentation' };
+
+/* word bank rows */
+document.getElementById('bankRows').innerHTML=BANK.map(b=>`
+ <div class="brow">
+  <div><div class="st">${b.n} · ${b.stage}</div><div class="wd">Chain knows<br><span class="tile">${b.word}</span></div>
+   <div class="alt">Stage word: <b>${STAGE_WORDS[b.n]}</b><br>Broker-speak: <b>${b.broker}</b></div></div>
+  <div><h4>Specifics · the fast gear</h4><div class="chips">${b.fast.map(f=>`<span>${f}</span>`).join('')}</div></div>
+  <div><h4>Lines</h4><ul class="lines">${b.lines.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+  <div class="seed"><b>Image seeds</b><p>${b.seed}</p><b>Card object · ${b.obj[0]}</b><p>${b.obj[1]}</p></div>
+ </div>`).join('')+`
+ <div class="brow">
+  <div><div class="st">The landing</div><div class="wd">Chain knows<br><span class="tile">freight.</span></div></div>
+  <div><h4>Why it lands</h4><p style="font-size:12.5px">Six stages add up to the whole life of a load. "Freight" is the sum, so it should arrive differently from the other words: bigger, slower, last.</p></div>
+  <div><h4>Lines</h4><ul class="lines"><li>Chain knows freight.</li><li>All six. Every load.</li><li>Chain knows freight. Your team knows people.</li></ul></div>
+  <div class="seed"><b>Card object · The mark</b><p>All the cards come together into the two-card logo. Every study above can end here.</p></div>
+ </div>`;
+
+/* six card objects (rendered) */
+const OBJ_FILES=['01-hand','02-lock','03-lane','04-thread','05-catch','06-stack'];
+document.getElementById('objs').innerHTML=BANK.map((b,i)=>`<figure><div class="obj"><img src="renders/objects/${OBJ_FILES[i]}-crop.jpg" alt="" loading="lazy"></div><figcaption><b>${b.n} · ${b.obj[0]}</b>${b.stage}. ${b.obj[1]}</figcaption></figure>`).join('');
+
+/* ---------- motion ---------- */
+const STOP=Symbol('stop');
+const EO='cubic-bezier(.16,.84,.24,1)',EIO='cubic-bezier(.65,0,.35,1)',EI='cubic-bezier(.55,0,.9,.4)';
+function mk(tag,cls,html,parent,css){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(css)e.style.cssText=css;if(parent)parent.appendChild(e);return e;}
+class Run{
+  constructor(){this.dead=false;this.timers=[];this.anims=[];}
+  wait(ms){return new Promise((res,rej)=>{if(this.dead)return rej(STOP);const id=setTimeout(()=>this.dead?rej(STOP):res(),ms);this.timers.push(id);});}
+  go(el,kf,o={}){if(this.dead)throw STOP;const a=el.animate(kf,Object.assign({duration:600,easing:EO,fill:'forwards'},o));this.anims.push(a);return a;}
+  to(el,props,o={}){const a=this.go(el,[props],o);a.finished.then(()=>{try{a.commitStyles();a.cancel();}catch(e){}}).catch(()=>{});return a;}
+  kill(){this.dead=true;this.timers.forEach(clearTimeout);this.anims.forEach(a=>{try{a.cancel();}catch(e){}});}
+}
+const FAST=['backhauls.','rate cons.','check calls.','lumpers.','detention.','PODs.','seal numbers.'];
+const SIX=BANK.map(b=>b.word);
+
+/* A · reel */
+async function reel(cv,r){
+  const W=[...FAST,...SIX,'freight.'],N=W.length,TH=360/N,R=24;
+  mk('div','rl-h h','Chain knows',cv);
+  const vp=mk('div','rl-vp',null,cv),ring=mk('div','rl-ring',null,vp);
+  W.forEach((w,i)=>{mk('div','rl-face',w,ring).style.transform=`rotateX(${i*TH}deg) translateZ(${R}cqw)`;});
+  mk('div','rl-fade',null,cv);
+  const cap=mk('div','cap','',cv,'left:6.2cqw;top:33.6cqw;opacity:0');
+  const rot=i=>`translateZ(${-R}cqw) rotateX(${-i*TH}deg)`;
+  let cur=0;const spin=(to,o)=>{const a=r.go(ring,[{transform:rot(cur)},{transform:rot(to)}],o);cur=to;return a;};
+  ring.style.transform=rot(0);
+  await r.wait(800);
+  spin(FAST.length,{duration:1700,easing:'cubic-bezier(.55,0,.25,1)'});
+  await r.wait(1750);
+  for(let i=0;i<6;i++){
+    if(i>0){spin(FAST.length+i,{duration:380,easing:EO});await r.wait(300);}
+    cap.textContent=BANK[i].n+' · '+BANK[i].proof;r.to(cap,{opacity:1},{duration:220});
+    await r.wait(820);r.to(cap,{opacity:0},{duration:140});await r.wait(130);
+  }
+  spin(N-1,{duration:950,easing:'cubic-bezier(.2,1.35,.3,1)'});
+  await r.wait(1000);cap.textContent='All six. Every load.';r.to(cap,{opacity:1},{duration:300});
+  await r.wait(2800);
+}
+
+/* D · three beats */
+async function three(cv,r){
+  const W=['communication.','booking.','tracking.','freight.'],CAP=['One thread per load. Autopilot answers.','Your carriers first, inside your rates.','Check calls, ETAs and the POD, handled.','All three. Every load.'];
+  const N=8,TH=360/N,R=13;
+  mk('div','rl-h h','Chain knows',cv);
+  const vp=mk('div','rl-vp',null,cv),ring=mk('div','rl-ring',null,vp);
+  for(let i=0;i<N;i++)mk('div','rl-face',W[i%4],ring).style.transform=`rotateX(${i*TH}deg) translateZ(${R}cqw)`;
+  const fade=mk('div','rl-fade',null,cv);fade.style.background='linear-gradient(180deg,var(--deep) 14%,rgba(44,20,34,.6) 32%,rgba(44,20,34,0) 41%,rgba(44,20,34,0) 59%,rgba(44,20,34,.6) 68%,var(--deep) 86%)';
+  const cap=mk('div','cap','',cv,'left:6.2cqw;top:33.6cqw;opacity:0');
+  const rot=i=>`translateZ(${-R}cqw) rotateX(${-i*TH}deg)`;
+  ring.style.transform=rot(0);
+  const SNAP='cubic-bezier(.76,0,.18,1)';
+  for(let i=0;i<4;i++){
+    if(i>0){r.go(ring,[{transform:rot(i-1)},{transform:rot(i)}],{duration:i===3?620:420,easing:SNAP});await r.wait(i===3?520:340);}
+    cap.textContent=CAP[i];r.to(cap,{opacity:1},{duration:180});
+    await r.wait(i===3?2600:900);r.to(cap,{opacity:0},{duration:120});await r.wait(110);
+  }
+}
+
+/* B · carousel */
+async function carousel(cv,r){
+  const W=[...SIX,'freight.'],N=W.length,TH=360/N,R=27,L=21;
+  mk('div','cr-h h','Chain knows',cv);
+  const vp=mk('div','cr-vp',null,cv),ring=mk('div','cr-ring',null,vp);
+  W.forEach((w,i)=>{const c=mk('div','k t',`<i>${i<6?'Chain knows · '+BANK[i].n:'All six'}</i><b>${w}</b>`,ring);c.style.setProperty('--L',L+'cqw');c.style.transform=`rotateY(${i*TH}deg) translateZ(${R}cqw)`;});
+  const cap=mk('div','cap','',cv,'left:0;right:0;text-align:center;top:44.6cqw;opacity:0');
+  const rot=(i,s=1)=>`translateZ(${-R}cqw) rotateY(${-i*TH}deg) scale(${s})`;
+  let cur=-3;const spin=(to,o,s=1)=>{const a=r.go(ring,[{transform:rot(cur)},{transform:rot(to,s)}],o);cur=to;return a;};
+  ring.style.transform=rot(-3);
+  await r.wait(300);
+  spin(0,{duration:1400,easing:'cubic-bezier(.3,.9,.3,1)'});
+  await r.wait(1350);
+  for(let i=0;i<6;i++){
+    if(i>0){spin(i,{duration:560,easing:EIO});await r.wait(480);}
+    cap.textContent=BANK[i].proof;r.to(cap,{opacity:1},{duration:220});
+    await r.wait(780);r.to(cap,{opacity:0},{duration:140});await r.wait(120);
+  }
+  spin(6,{duration:800,easing:'cubic-bezier(.2,1.2,.3,1)'},1.12);
+  await r.wait(850);cap.textContent='All six. Every load.';r.to(cap,{opacity:1},{duration:300});
+  await r.wait(2800);
+}
+
+/* C · sum */
+async function sum(cv,r){
+  const L=24,GAP=2.5;
+  mk('div','sm-h h','Chain knows',cv);
+  const wrap=mk('div','sm-wrap',null,cv),tile=mk('span','tile sm-tile','',wrap,'opacity:0');
+  const cap=mk('div','cap','',cv,'left:6.2cqw;top:33.4cqw');
+  const iso=mk('div','sm-iso',null,cv);
+  const flip=async w=>{r.go(tile,[{transform:'rotateX(0deg)'},{transform:'rotateX(90deg)'}],{duration:170,easing:EI});await r.wait(175);tile.textContent=w;tile.style.opacity=1;r.go(tile,[{transform:'rotateX(-90deg)'},{transform:'rotateX(0deg)'}],{duration:360,easing:EO});};
+  const ks=SIX.map((w,i)=>{const c=mk('div','k t',`<i>${BANK[i].n}</i><b>${w}</b>`,iso,'opacity:0');c.style.setProperty('--L',L+'cqw');c.style.filter=`brightness(${(.7+i*.06).toFixed(2)})`;return c;});
+  await r.wait(500);
+  for(let i=0;i<6;i++){
+    r.go(ks[i],[{transform:`translateZ(${i*GAP+26}cqw)`,opacity:0},{transform:`translateZ(${i*GAP}cqw)`,opacity:1}],{duration:520,easing:EO});
+    flip(SIX[i]);cap.textContent=`${i+1} / 6 · ${BANK[i].proof}`;
+    await r.wait(950);
+  }
+  await r.wait(350);
+  ks.forEach((c,i)=>{r.go(c,[{transform:`translateZ(${i*GAP}cqw)`},{transform:'translateZ(0cqw)'}],{duration:420,easing:EI});if(i<5)r.to(c,{opacity:0},{duration:120,delay:400});});
+  await r.wait(430);
+  const top=ks[5];top.style.filter='none';top.innerHTML='<i>All six</i><b>freight.</b>';
+  r.go(top,[{transform:'translateZ(0cqw) scale(1)'},{transform:'translateZ(3cqw) scale(1.18)'}],{duration:520,easing:'cubic-bezier(.2,1.4,.3,1)'});
+  flip('freight.');cap.textContent='Six things. One word.';
+  await r.wait(3000);
+}
+
+const MOTIONS={reel,carousel,sum,three};
+document.querySelectorAll('.stage[data-motion]').forEach(stage=>{
+  const cv=stage.querySelector('.canvas');let run=null;
+  const start=()=>{if(run)run.kill();const r=run=new Run();
+    (async()=>{try{while(!r.dead){cv.replaceChildren();r.anims=[];await MOTIONS[stage.dataset.motion](cv,r);await r.wait(1800);}}catch(e){if(e!==STOP)console.error(e);}})();};
+  const stop=()=>{if(run){run.kill();run=null;}};
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!run)start();}else stop();}),{threshold:.25}).observe(stage);
+  stage.querySelector('.replay').addEventListener('click',start);
+});
+</script>
+</body>
+</html>

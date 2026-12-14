@@ -1,0 +1,11 @@
+CAMERA: IMAX MK IV 65mm, ISO 250, on a boom over a tabletop set, looking down at a steep oblique angle, rotated a quarter turn off axis.
+LENS: Zeiss Makro-Planar 65mm T2.2, focus at 70 cm on the overlap between the cards.
+LIGHT: soft top light from out of frame, above and behind, at 5200K, a broad soft highlight across the top faces; a narrow warm strip at 3000K from camera left grazing the edges; short soft shadows toward camera right.
+SUBJECT: exactly two identical rounded-rectangle cards with the proportions of a playing card, 6 mm thick, blank faces, both amber gold, lying flat, both turned the same way on a diagonal; the second is shifted down and to the right so it overlaps one corner of the first, a thin even shadow gap where they meet, like two links of a chain.
+FOREGROUND: empty matte plum surface, soft.
+MIDGROUND: both cards sharp, each outline fully readable.
+BACKGROUND: seamless plum sweep falling to near black.
+SURFACE PHYSICS: thick slabs of anodized aluminum, satin faces with fine brushed grain, a small polished chamfer catching the strip light; matte plum floor with faint contact shadows.
+POST BEHAVIOR: 65mm film grain structure, visible organic grain, halation on chamfer highlights, warm amber gold against deep plum, restrained saturation.
+COMPOSITIONAL GEOMETRY: the pair centered and compact, generous plum margin on all sides, clear headroom above.
+MOOD & ART DIRECTION: Composition and art direction inspired in the work of award-winning directors.

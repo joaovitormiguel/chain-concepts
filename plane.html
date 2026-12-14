@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark to plane · logo animation study · Champion Digital Media</title>
+<style>
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'Azeret Mono';src:url('fonts/AzeretMono-SemiBold.ttf');font-weight:600}
+:root{--ink:#141414;--cream:#F7F3E9;--amber:#F9AC24;--line:rgba(20,20,20,.14);--mute:rgba(20,20,20,.6);
+  --display:'podium-sharp-variable','PODIUM Sharp','Podium Sharp','Azeret Mono',ui-monospace,monospace;--mono:'Azeret Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream);color:var(--ink);font:400 14px/1.62 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 clamp(20px,4vw,60px)}
+.display{font-family:var(--display);font-style:italic;font-weight:800;line-height:.9}
+.topbar{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+h1.display{font-size:clamp(56px,8vw,128px);margin-top:clamp(32px,5vw,70px)}
+.hl{background:linear-gradient(transparent 60%,var(--amber) 60%,var(--amber) 90%,transparent 90%);padding:0 .04em}
+.lede{font-size:15px;line-height:1.65;margin-top:24px;max-width:70ch}
+.stage{position:relative;margin-top:36px;border-radius:6px;overflow:hidden;background:#2c1422}
+.stage svg{display:block;width:100%;height:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px}
+.grp{display:flex;align-items:center;gap:6px}
+.grp>span{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+button{font:500 12px/1 var(--mono);padding:8px 12px;border-radius:99px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+button.go{background:var(--amber);border-color:var(--amber)}
+input[type=range]{flex:1;min-width:220px;accent-color:var(--ink)}
+.grp.wide{flex:1;min-width:300px}.grp.wide input{min-width:120px}
+output{font:500 12px var(--mono);min-width:58px;text-align:right}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:14px}
+.scrub span{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,52px);margin-top:48px}
+.cols>div{border-top:1.5px solid var(--ink);padding-top:16px}
+h4{font:600 11px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+footer.wrap{margin-top:90px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mute)}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="topbar"><span>Champion Digital Media · <a href="index.html">← back to the board</a></span><span>For Chain · logo animation study · Dec 2026</span></div>
+  <h1 class="display">Mark to <span class="hl">plane.</span></h1>
+  <p class="lede">The two cards leave the mark toward the top left, fly one loop each, and land as the two halves of a paper plane. Nothing fades or swaps: each card is one shape the whole way. It becomes a wing in about a tenth of a second, at the fastest point of the loop, so the change reads almost as a cut.</p>
+</header>
+
+<main class="wrap">
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1600 900" role="img" aria-label="Chain mark turning into a paper plane">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b151"/><stop offset="1" stop-color="#f29718"/></linearGradient>
+        <mask id="moat" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+          <rect width="1600" height="900" fill="#fff"/>
+          <path id="moatPath" fill="#000" stroke="#000" stroke-linejoin="round"/>
+        </mask>
+      </defs>
+      <rect id="bg" width="1600" height="900" fill="#2c1422"/>
+      <rect id="tile" fill="url(#gold)" visibility="hidden"/>
+      <g id="guides" fill="none" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" visibility="hidden"></g>
+      <g id="mark">
+        <path id="cardA" mask="url(#moat)"/>
+        <path id="cardB"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="scrub"><span>Scrub</span><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button id="play" class="go">Replay</button></div>
+  <div class="bar">
+    <div class="grp"><span>Path</span><button data-k="path" data-v="loop" aria-pressed="true">Loop</button><button data-k="path" data-v="circle" aria-pressed="false">Full circle</button></div>
+    <div class="grp"><span>Look</span><button data-k="look" data-v="gold" aria-pressed="true">Gold on plum</button><button data-k="look" data-v="tile" aria-pressed="false">On the tile</button></div>
+    <div class="grp"><span>Speed</span><button data-k="speed" data-v="1" aria-pressed="true">1×</button><button data-k="speed" data-v="0.25" aria-pressed="false">¼×</button></div>
+    <div class="grp"><span>Guides</span><button data-k="guides" data-v="on" aria-pressed="false">Show flight path</button></div>
+  </div>
+  <div class="bar">
+    <div class="grp wide"><span>Duration</span><input type="range" id="dur" min="700" max="2800" step="50" value="1600" aria-label="Flight duration"><output id="durOut"></output></div>
+    <div class="grp"><span>Easing</span><button data-k="ease" data-v="smooth" aria-pressed="false">Smooth</button><button data-k="ease" data-v="sharp" aria-pressed="true">Sharp</button><button data-k="ease" data-v="whip" aria-pressed="false">Whip</button></div>
+    <div class="grp wide"><span>Morph</span><input type="range" id="morph" min="0" max="900" step="10" value="100" aria-label="Morph length"><output id="morphOut"></output></div>
+    <div class="grp"><span>Blur</span><button data-k="blur" data-v="on" aria-pressed="false">Motion blur</button></div>
+  </div>
+
+  <div class="cols">
+    <div><h4>How it moves</h4><p>Each card heads off along its own long axis, toward the top left, the way a dart would. It flies a circular loop and comes back nose first, pointing the way the plane points. The back card leaves a beat before the front one, so they read as two things, not one.</p></div>
+    <div><h4>The cut</h4><p>A card has four corners and a wing has three, so the leading edge closes to a point while the trailing edge stays about the same width. That change is packed into a short window at top speed: it goes into the turn a card and comes out a wing. Drag Morph to zero for a true cut, or up for a slow taper.</p></div>
+    <div><h4>Two paths to compare</h4><p><b>Loop</b> is the one I'd use: the turn is a true circle, with a short straight run in and out, so the cards land moving in the direction the plane faces. <b>Full circle</b> is a strict closed circle. It is purer, but the cards arrive travelling sideways to the nose.</p></div>
+  </div>
+</main>
+<footer class="wrap">Motion study for discussion. The plane is drawn from the reference icon: two triangular halves split along the fold, nose to the top right.</footer>
+
+<script>
+const D=Math.PI/180;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],len=a=>Math.hypot(a[0],a[1]);
+const lerp=(a,b,t)=>a+(b-a)*t,lerp2=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+const clamp01=t=>Math.max(0,Math.min(1,t));
+const smooth=t=>{t=clamp01(t);return t*t*t*(t*(6*t-15)+10);};
+function bezierEase(x1,y1,x2,y2){return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let i=0;i<26;i++){t=(lo+hi)/2;const bx=3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t;if(bx<x)lo=t;else hi=t;}return 3*(1-t)*(1-t)*t*y1+3*(1-t)*t*t*y2+t*t*t;};}
+
+/* ---------- geometry (S = side of the logo tile) ---------- */
+const S=330,C=[800,450];
+const L=.438*S,W=.329*S,RC=.0685*S,GAP=.038*S;          // card, from the logo
+const CARD_A=add(C,[-.1345*S,-.052*S]),CARD_B=add(C,[.1345*S,.052*S]);
+const H0=-125*D,H1=-45*D;                               // card heading in the mark, plane heading
+const P=.8*S,G=.05*S;                                   // plane size, fold gap
+const NOSE=[.4906*P,-.4906*P],TAIL=[-.1019*P,.1019*P],TIP1=[-.5094*P,-.1434*P],TIP2=[.1434*P,.5094*P],AXN=[Math.SQRT1_2,Math.SQRT1_2];
+const RN=.006*S,RT=.034*S,RM=.008*S;                    // corner radii: nose, wing tip, inner tail
+function wing(tip){
+  const s=(G/2)/Math.abs(dot(sub(tip,NOSE),AXN));
+  const nose=add(NOSE,mul(sub(tip,NOSE),s)),tail=add(TAIL,mul(sub(tip,TAIL),s));
+  const o=mul(add(add(nose,tip),tail),1/3);
+  return {nose,tip,tail,origin:add(C,o),o};
+}
+const frame=th=>({f:[Math.cos(th),Math.sin(th)],r:[-Math.sin(th),Math.cos(th)]});
+const F0=frame(H0),F1=frame(H1);
+const inFrame=(d,fr)=>[dot(d,fr.f),dot(d,fr.r)];
+const toLocal=(v,o)=>inFrame(sub(v,o),F1);
+const w1=wing(TIP1),w2=wing(TIP2);
+const CARD_LOCAL=[[L/2,-W/2],[L/2,W/2],[-L/2,W/2],[-L/2,-W/2]];  // front-left, front-right, back-right, back-left
+const CARDS=[
+  {id:'cardA',off0:inFrame(sub(CARD_A,C),F0),off1:inFrame(w1.o,F1),local:[toLocal(w1.nose,w1.o),toLocal(w1.nose,w1.o),toLocal(w1.tail,w1.o),toLocal(w1.tip,w1.o)],rad:[RN,RN,RM,RT],lead:0},
+  {id:'cardB',off0:inFrame(sub(CARD_B,C),F0),off1:inFrame(w2.o,F1),local:[toLocal(w2.nose,w2.o),toLocal(w2.nose,w2.o),toLocal(w2.tip,w2.o),toLocal(w2.tail,w2.o)],rad:[RN,RN,RT,RM],lead:1},
+];
+
+/* ---------- flight path: heading integrated along the track ---------- */
+function build(h0,delta,a,b,N=2400){
+  const c=s=>{if(b<=0)return 1;if(s<a||s>1-a)return 0;if(s<a+b)return smooth((s-a)/b);if(s>1-a-b)return smooth((1-a-s)/b);return 1;};
+  const cs=[];let tot=0;for(let i=0;i<N;i++){const v=c((i+.5)/N);cs.push(v);tot+=v;}
+  let th=h0,x=0,y=0;const pts=[[0,0]],ths=[h0];
+  for(let i=0;i<N;i++){const d=delta*cs[i]/tot,m=th+d/2;x+=Math.cos(m)/N;y+=Math.sin(m)/N;th+=d;pts.push([x,y]);ths.push(th);}
+  return {pts,ths,N};
+}
+function solveLegs(h0,delta,b){              // straight run in/out so the loop closes on itself
+  const bis=h0+delta/2,res=a=>{const p=build(h0,delta,a,b,900).pts.at(-1);return p[0]*Math.cos(bis)+p[1]*Math.sin(bis);};
+  let lo=0,hi=.45,flo=res(lo);
+  for(let i=0;i<36;i++){const mid=(lo+hi)/2,fm=res(mid);if((fm>0)===(flo>0)){lo=mid;flo=fm;}else hi=mid;}
+  return (lo+hi)/2;
+}
+const TURN=-280*D;
+const PATHS={
+  loop:{...build(H0,TURN,solveLegs(H0,TURN,.14),.14),len:4.4*S,orient:th=>th},
+  circle:{...build(H0,-360*D,0,0),len:3.9*S,orient:th=>H0+(280/360)*(th-H0)},
+};
+function sample(p,s){const x=clamp01(s)*p.N,i=Math.min(p.N-1,Math.floor(x)),k=x-i;return {pt:lerp2(p.pts[i],p.pts[i+1],k),th:lerp(p.ths[i],p.ths[i+1],k)};}
+/* The pair flies in formation: one shared track for the centre of the mark, and each card keeps
+   its own place beside it, in the frame of its heading. So the cards never cross each other. */
+function pose(card,p,s){
+  const q=sample(p,s),th=p.orient(q.th),fr=frame(th),off=lerp2(card.off0,card.off1,smooth(s));
+  const centre=add(C,mul(sub(q.pt,mul(p.pts[p.N],smooth(s))),p.len));
+  return {pos:add(centre,add(mul(fr.f,off[0]),mul(fr.r,off[1]))),th};
+}
+
+/* ---------- rounded polygon with a radius per corner ---------- */
+function rpath(P0,R0){
+  const pts=[],rad=[];
+  P0.forEach((q,i)=>{const last=pts[pts.length-1];if(last&&len(sub(q,last))<.3){rad[rad.length-1]=Math.min(rad[rad.length-1],R0[i]);return;}pts.push(q);rad.push(R0[i]);});
+  if(pts.length>2&&len(sub(pts[0],pts[pts.length-1]))<.3){pts.pop();rad.pop();}
+  const n=pts.length;let d='';
+  for(let i=0;i<n;i++){
+    const p=pts[i],va=sub(pts[(i-1+n)%n],p),vb=sub(pts[(i+1)%n],p),la=len(va),lb=len(vb),ua=mul(va,1/la),ub=mul(vb,1/lb);
+    const half=Math.acos(Math.max(-1,Math.min(1,dot(ua,ub))))/2,tn=Math.tan(half);
+    const t=Math.min(rad[i]/tn,la/2,lb/2),rr=t*tn,p1=add(p,mul(ua,t)),p2=add(p,mul(ub,t));
+    d+=(i?'L':'M')+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+'A'+rr.toFixed(2)+' '+rr.toFixed(2)+' 0 0 1 '+p2[0].toFixed(2)+' '+p2[1].toFixed(2);
+  }
+  return d+'Z';
+}
+function shape(card,p,s,m){
+  const {pos,th}=pose(card,p,s),fr=frame(th);
+  const pts=CARD_LOCAL.map((c,i)=>{const l=lerp2(c,card.local[i],m);return add(pos,add(mul(fr.f,l[0]),mul(fr.r,l[1])));});
+  return rpath(pts,card.rad.map(r=>lerp(RC,r,m)));
+}
+
+/* ---------- timeline ---------- */
+const EASES={smooth:[.5,0,.24,1],sharp:[.76,0,.18,1],whip:[.9,0,.08,1]};
+const PRE=500,HOLD=1500,OUT=340,GHOSTS=5,SHUTTER=20;
+const $=id=>document.getElementById(id);
+const els={A:$('cardA'),B:$('cardB'),moat:$('moatPath'),mark:$('mark'),bg:$('bg'),tile:$('tile'),guides:$('guides'),scrub:$('scrub'),stage:$('stage')};
+els.moat.setAttribute('stroke-width',(2*GAP).toFixed(2));
+els.tile.setAttribute('x',C[0]-S/2);els.tile.setAttribute('y',C[1]-S/2);els.tile.setAttribute('width',S);els.tile.setAttribute('height',S);els.tile.setAttribute('rx',.125*S);
+const ghosts=[];
+for(let j=0;j<GHOSTS;j++){
+  const mkp=masked=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');if(masked)e.setAttribute('mask','url(#moat)');e.setAttribute('opacity',(.42*(1-j/GHOSTS)).toFixed(2));els.mark.insertBefore(e,els.A);return e;};
+  ghosts.push({a:mkp(true),b:mkp(false)});
+}
+const state={path:'loop',look:'gold',speed:1,guides:false,blur:false,T:1600,ease:'sharp',morph:100,g:0,playing:true,last:0};
+let TL={};
+function retime(){
+  const E=bezierEase(...EASES[state.ease]),T=state.T,n=400;let peak=0,at=.5;
+  for(let i=1;i<n;i++){const v=(E((i+1)/n)-E((i-1)/n))*n/2;if(v>peak){peak=v;at=i/n;}}
+  // the second card follows closely enough that the pair stays about half a tile apart at top speed
+  const stag=Math.max(14,Math.min(140,.45*S/(PATHS[state.path].len*peak/T)));
+  TL={E,T,at,peak,stag,end:PRE+T+stag+HOLD,total:PRE+T+stag+HOLD+OUT};
+  window.TL=TL;
+}
+function cardAt(card,g,delay){
+  const tau=clamp01((g-PRE-delay)/TL.T),half=state.morph/TL.T/2;
+  // the card turns into the wing in a short window centred on the fastest moment of the flight
+  const m=half>0?smooth((tau-(TL.at-half))/(2*half)):(tau>=TL.at?1:0);
+  return shape(card,PATHS[state.path],TL.E(tau),m);
+}
+function render(g){
+  const dA=cardAt(CARDS[0],g,0),dB=cardAt(CARDS[1],g,TL.stag);
+  els.A.setAttribute('d',dA);els.B.setAttribute('d',dB);els.moat.setAttribute('d',dB);
+  ghosts.forEach((gh,j)=>{
+    if(!state.blur){gh.a.setAttribute('d','');gh.b.setAttribute('d','');return;}
+    const t=g-(j+1)*SHUTTER/GHOSTS;gh.a.setAttribute('d',cardAt(CARDS[0],t,0));gh.b.setAttribute('d',cardAt(CARDS[1],t,TL.stag));
+  });
+  els.mark.style.opacity=g>TL.end?1-clamp01((g-TL.end)/OUT):clamp01(g/220);
+}
+function drawGuides(){
+  const p=PATHS[state.path];
+  els.guides.innerHTML=CARDS.map(c=>{let d='';for(let i=0;i<=120;i++){const q=pose(c,p,i/120).pos;d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}return `<path d="${d}"/>`;}).join('');
+}
+function applyLook(){
+  const tile=state.look==='tile';
+  els.bg.setAttribute('fill',tile?'#f2f2f2':'#2c1422');els.stage.style.background=tile?'#f2f2f2':'#2c1422';
+  els.tile.setAttribute('visibility',tile?'visible':'hidden');
+  const fill=tile?'#1c0d14':'url(#gold)';[els.A,els.B,...ghosts.flatMap(g=>[g.a,g.b])].forEach(e=>e.setAttribute('fill',fill));
+  els.guides.setAttribute('stroke',tile?'rgba(28,13,20,.35)':'rgba(255,255,255,.35)');
+  els.guides.setAttribute('visibility',state.guides?'visible':'hidden');
+}
+function tick(now){
+  if(state.playing){const dt=Math.min(60,now-(state.last||now));state.g+=dt*state.speed;if(state.g>=TL.total)state.g=0;els.scrub.value=Math.round(Math.min(1,state.g/TL.end)*1000);render(state.g);}
+  state.last=now;requestAnimationFrame(tick);
+}
+const restart=()=>{state.g=0;state.playing=true;};
+window.seek=g=>{state.playing=false;state.g=g;render(g);return g;};
+els.scrub.addEventListener('input',e=>seek(e.target.value/1000*TL.end));
+$('play').addEventListener('click',restart);
+document.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k,v=b.dataset.v;
+  if(k==='guides'||k==='blur'){state[k]=!state[k];b.setAttribute('aria-pressed',state[k]);}
+  else{state[k]=k==='speed'?+v:v;document.querySelectorAll(`button[data-k="${k}"]`).forEach(o=>o.setAttribute('aria-pressed',o===b));}
+  drawGuides();applyLook();
+  if(k==='path'||k==='ease'){retime();restart();}else render(state.g);
+}));
+const bind=(id,key,fmt)=>{const el=$(id),out=$(id+'Out'),set=()=>{state[key]=+el.value;out.textContent=fmt(state[key]);retime();};el.addEventListener('input',()=>{set();restart();});set();};
+bind('dur','T',v=>(v/1000).toFixed(2)+' s');
+bind('morph','morph',v=>v?v+' ms':'cut');
+retime();drawGuides();applyLook();render(0);requestAnimationFrame(tick);
+</script>
+</body>
+</html>
