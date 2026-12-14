@@ -1,29 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · The frame · live action</title><link rel="stylesheet" href="anim.css"><style>#ph img{opacity:0}#fr{left:0;top:0;border:3px solid #fdf3e2;background:none}#lab{text-shadow:0 2px 24px rgba(0,0,0,.45);left:0;top:0;font-size:46px;line-height:1;color:#fdf3e2;white-space:nowrap}#lab b{position:static;font-weight:600;color:#f4a940}#tile{left:0;top:0;background:#1c0d14}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · The frame · live action</title><link rel="stylesheet" href="anim.css"><style>#win{left:0;top:0;overflow:hidden}#win img{left:0;top:0;max-width:none;opacity:0}#scrim{left:0;top:0;background:linear-gradient(135deg,rgba(16,7,12,.86) 0,rgba(16,7,12,.5) 28%,rgba(16,7,12,0) 62%)}#shade{background:rgba(16,7,12,.22)}#fr{left:0;top:0;border:3px solid #fdf3e2;background:none}#lab{left:0;top:0;line-height:1;color:#fdf3e2;white-space:nowrap;text-shadow:0 1px 18px rgba(0,0,0,.5)}#lab b{position:static;font-weight:600;color:#f4a940}#tile{left:0;top:0;background:#1c0d14}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>The frame · live action</span></header>
-<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:#e4dfd3"></div><div id="tile"></div><div id="ph" class="fill"></div><div id="fr"></div><div id="lab"></div></div></div>
+<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:#e4dfd3"></div><div id="tile"></div><div id="win"><div id="shade" class="fill"></div></div><div id="scrim"></div><div id="fr"></div><div id="lab"></div></div>
 <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
 <script src="anim.js"></script><script>
-const W=1920,H=1080;
-const SH=[['dock',[1010,150,640,700],'the dock.'],['comms',[650,380,600,520],'the driver.'],['docs',[980,330,620,520],'the paperwork.'],['tracking',[740,430,460,420],'the lane.'],['booking',[880,260,600,500],'the hookup.']];
-const HOP=[['sourcing',[260,560,470,310]],['exceptions',[1180,150,400,500]],['dock',[740,380,440,300]]];
-const C=[750,415,420,250];
-const ims={};[...SH,...HOP].forEach(([k])=>{if(!ims[k]){ims[k]=mk(PH[k],'cover');$('ph').appendChild(ims[k]);}});el($('ph'),'fill').style.background='linear-gradient(120deg,rgba(10,5,8,.62),rgba(10,5,8,.28))';
+const W=1920,H=1080,IH=2400,FULL=[0,0,W,H],C=[750,415,420,250];
+const E2=bez(.88,0,.1,1);
+// full-bleed shots: photo, top of the visible band (fraction of photo height), frame box, word
+const SH=[['dock',.08,[1100,90,640,700],'the dock.'],['comms',.30,[800,250,720,680],'the driver.'],['docs',.30,[430,80,1320,940],'the paperwork.'],['tracking',.28,[690,280,580,720],'the lane.'],['booking',.22,[770,250,800,720],'the hookup.']];
+// cards: photo, focal point in the photo (u,v), card box, word
+const HOP=[['sourcing',[.62,.5],[230,300,620,460],'the carrier.'],['exceptions',[.5,.5],[1160,190,480,600],'the exception.']];
+const ims={};[...SH,...HOP].forEach(([k])=>{if(!ims[k]){ims[k]=mk(PH[k]);$('win').insertBefore(ims[k],$('shade'));}});
 const mix=(a,b,k)=>a.map((v,i)=>L(v,b[i],k));
-const S0=1.1,SD=1.3,S1=S0+SD*SH.length,HD=.75;
-boot(11300,W,H,t=>{
-  let R=C,img=null,word='freight.',full=false,push=1,out=false;
-  if(t<S0){const k=E(p(t,.65,1.05));R=mix(C,[0,0,W,H],k);if(k>.5){img=SH[0][0];full=true;}}
-  if(t>=S0&&t<S1){const i=Math.floor((t-S0)/SD),loc=t-S0-i*SD,prev=i?SH[i-1][1]:[0,0,W,H];full=true;out=true;img=SH[i][0];word=SH[i][2];push=1.03+.06*(loc/SD);
-    const r=mix(prev,SH[i][1],E(p(loc,0,.3))),s=1+.05*(loc/SD);R=[W/2+(r[0]-W/2)*s,H/2+(r[1]-H/2)*s,r[2]*s,r[3]*s];}
-  if(t>=S1){const k=E(p(t,S1,S1+.4));let from=SH[SH.length-1][1],to=HOP[0][1];R=mix(from,to,k);img=k<.5?SH[SH.length-1][0]:HOP[0][0];full=k<.01;word=k<.5?SH[SH.length-1][2]:'sourcing.';
-    const W2=['sourcing.','exceptions.','freight.'];
-    for(let h=1;h<HOP.length;h++){const a=S1+.4+HD*h-.1,kk=E(p(t,a,a+.32));if(kk>0){R=mix(HOP[h-1][1],HOP[h][1],kk);if(kk>.5){img=HOP[h][0];word=W2[h];}}}
-    const a=S1+.4+HD*HOP.length,ke=E(p(t,a,a+.35));if(ke>0){R=mix(HOP[HOP.length-1][1],C,ke);if(ke>.5)img=null;word='freight.';}}
-  const [x,y,w,h]=R,ph=$('ph');
-  ph.style.clipPath=full?'none':`inset(${y}px ${W-x-w}px ${H-y-h}px ${x}px round 28px)`;
-  Object.entries(ims).forEach(([k,im])=>{im.style.opacity=k===img?1:0;im.style.transform=`scale(${k===img?push:1})`;});
-  box($('tile'),x+w/2,y+h/2,w,h,28);
-  box($('fr'),x+w/2,y+h/2,w,h,28);$('fr').style.opacity=out?1:0;
-  $('lab').innerHTML='Chain<br>knows<br><b>'+word+'</b>';$('lab').style.transform=`translate(${x+28}px,${y+24}px)`;$('lab').style.opacity=(t<.66||t>=S0)?1:0;
+const S0=1.35,SD=1.6,N=SH.length,S1=S0+SD*N,MV=.75;
+const H1=S1+1.0,H2=H1+1.25,H3=H2+1.25;
+boot(Math.round((H3+1.7)*1000),W,H,t=>{
+  let Wn=C,B=C,img=null,card=null,word='freight.',outline=0,v0=0,push=1;
+  if(t<S0){const k=E2(p(t,S0-MV,S0));Wn=mix(C,FULL,k);B=mix(C,SH[0][2],k);if(k>0){img=SH[0][0];v0=SH[0][1];}if(k>.5)word=SH[0][3];outline=p(k,.6,1);}
+  else if(t<S1){const i=Math.min(N-1,Math.floor((t-S0)/SD)),loc=t-S0-i*SD;img=SH[i][0];v0=SH[i][1];word=SH[i][3];outline=1;Wn=FULL;push=1+.05*(loc/SD);
+    B=SH[i][2];if(i>0)B=mix(SH[i-1][2],B,E2(p(loc,-.33,.42)));if(i<N-1)B=mix(B,SH[i+1][2],E2(p(loc,SD-.33,SD+.42)));}
+  else{const L5=SH[N-1],k0=E2(p(t,S1,S1+MV));Wn=mix(FULL,L5[2],k0);B=L5[2];img=L5[0];v0=L5[1];word=L5[3];outline=1-p(k0,0,.5);push=1.05;
+    const k1=E2(p(t,H1,H1+MV)),k2=E2(p(t,H2,H2+MV)),k3=E2(p(t,H3,H3+MV));
+    if(k1>0){B=Wn=mix(L5[2],HOP[0][2],k1);if(k1>.5){card=HOP[0];word=card[3];}}
+    if(k2>0){B=Wn=mix(HOP[0][2],HOP[1][2],k2);card=HOP[k2>.5?1:0];word=card[3];}
+    if(k3>0){B=Wn=mix(HOP[1][2],C,k3);if(k3>.5){card=null;img=null;word='freight.';}else card=HOP[1];}
+    if(card)img=card[0];}
+  const [x,y,w,h]=Wn,[bx,by,bw,bh]=B,win=$('win');
+  box(win,x+w/2,y+h/2,w,h,(w>=W-1)?0:28);win.style.opacity=img?1:0;
+  Object.entries(ims).forEach(([k,im])=>{const on=k===img;im.style.opacity=on?1:0;if(!on)return;
+    if(card){let iw=w,ih=w*1.25;if(ih<h){ih=h;iw=h*.8;}const ox=Math.min(0,Math.max(w-iw,w/2-card[1][0]*iw)),oy=Math.min(0,Math.max(h-ih,h/2-card[1][1]*ih));
+      im.style.width=iw+'px';im.style.height=ih+'px';im.style.transformOrigin='0 0';im.style.transform=`translate(${ox}px,${oy}px)`;}
+    else{im.style.width=W+'px';im.style.height=IH+'px';im.style.transformOrigin=`${bx+bw/2}px ${by+bh/2+v0*IH}px`;im.style.transform=`translate(${-x}px,${-v0*IH-y}px) scale(${push})`;}});
+  box($('tile'),bx+bw/2,by+bh/2,bw,bh,28);
+  box($('scrim'),bx+bw/2,by+bh/2,bw,bh,28);$('scrim').style.opacity=img?1:0;
+  box($('fr'),bx+bw/2,by+bh/2,bw,bh,28);$('fr').style.opacity=outline;
+  const fs=Math.min(46,Math.max(36,bw*.09));$('lab').style.fontSize=fs+'px';
+  $('lab').innerHTML='Chain<br>knows<br><b>'+word+'</b>';$('lab').style.transform=`translate(${bx+30}px,${by+26}px)`;
 });
 </script></body></html>

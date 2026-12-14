@@ -1,19 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#stage{font-size:100px;line-height:1}#ck{left:0;top:490px;width:650px;text-align:right;color:#fdf3e2;white-space:nowrap}#slot{left:670px;top:320px;width:440px;height:440px}#slot img{left:0;top:0;width:440px;height:440px;object-fit:contain}#slot #mk{left:70px;top:70px}#wc{left:1130px;top:470px;width:790px;height:140px;overflow:hidden}#wc div{left:0;top:20px;white-space:nowrap;color:#f4a940;font-weight:700}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#stage{font-size:100px;line-height:1}#ck{left:0;top:490px;color:#fdf3e2;white-space:nowrap}#slot{left:0;top:320px;width:440px;height:440px}#slot img{left:0;top:0;width:440px;height:440px;object-fit:contain}#slot #mk{left:70px;top:70px}#wc{left:0;top:470px;width:900px;height:140px;overflow:hidden}#wc div{left:0;top:20px;white-space:nowrap;color:#f4a940;font-weight:700}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>Object flip</span></header>
 <div class="frame" id="frame"><div id="stage"><div class="fill" style="background:radial-gradient(circle at 46% 50%,#7b4d66 0,#4a2438 38%,#1c0d14 100%)"></div><div id="ck">Chain knows</div><div id="slot"><div id="mk"></div></div><div id="wc"></div></div>
 <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
 <script src="anim.js"></script><script>
-const W=1920,H=1080;$('mk').innerHTML=MARK;
+const W=1920,H=1080,G=24,SW=440;$('mk').innerHTML=MARK;
+const E3=bez(.95,0,.05,1);
 const TH=[['truck','capacity.'],['pallet','the count.'],['clipboard','the paperwork.'],['phone','the driver.'],['padlock','the seal.'],['stopwatch','detention.'],['cone','the yard.'],['jack','the dock.'],[null,'freight.']];
 const imgs=TH.map(([n])=>{if(!n)return $('mk');const i=new Image();i.src='renders/things/'+n+'.png';$('slot').appendChild(i);return i;});
 const words=TH.map(([,w])=>el($('wc'),'',w));
-const STEP=.5,T0=.5,N=TH.length;
-boot(7000,W,H,t=>{
-  const out=E(p(t,6.55,6.9));
-  TH.forEach((_,i)=>{const a=T0+i*STEP,kin=E(p(t,a-.14,a+.14)),kout=i<N-1?E(p(t,a+STEP-.14,a+STEP+.14)):out;
+const STEP=.9,T0=.7,N=TH.length,D=.3,END=T0+N*STEP+.9;
+boot(Math.round((END+.5)*1000),W,H,t=>{
+  const ckW=$('ck').offsetWidth,ww=words.map(d=>d.offsetWidth),out=E3(p(t,END-.1,END+.4));
+  let wNow=ww[0];
+  TH.forEach((_,i)=>{const a=T0+i*STEP,kin=i?E3(p(t,a-D,a+D)):E3(p(t,a-D,a)),kout=i<N-1?E3(p(t,a+STEP-D,a+STEP+D)):out;
+    if(i)wNow=L(wNow,ww[i],kin);
     words[i].style.transform=`translateY(${(1-kin)*130-kout*130}px)`;
-    const on=t>=a&&(i===N-1?t<6.9:t<a+STEP),sc=L(.6,1,O(p(t,a,a+.2)))*(i===N-1?1-out:1);
-    imgs[i].style.opacity=on?1:0;imgs[i].style.transform=`scale(${sc})`;});
-  $('ck').style.opacity=p(t,.1,.25)*(1-out);$('ck').style.transform=`translateX(${L(-60,0,O(p(t,.1,.5)))}px)`;
+    const on=i?(kin>.5&&kout<=.5):(t>=a-D/2&&kout<=.5),sIn=i?p(kin,.5,1):E3(p(t,a-D/2,a+D/2)),sOut=p(kout,0,.5);
+    imgs[i].style.opacity=on?1:0;imgs[i].style.transform=`scale(${L(.55,1,sIn)*L(1,.55,sOut)})`;});
+  const x0=(W-(ckW+G+SW+G+wNow))/2;
+  $('ck').style.transform=`translateX(${x0}px)`;$('ck').style.opacity=p(t,.1,.3)*(1-out);
+  $('slot').style.transform=`translateX(${x0+ckW+G}px)`;$('wc').style.transform=`translateX(${x0+ckW+G+SW+G}px)`;
 });
 </script></body></html>
