@@ -1,24 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#stage{font-size:86px;line-height:1}#ck{left:0;top:497px;color:#fdf3e2;white-space:nowrap}#slot{left:0;top:320px;width:440px;height:440px}#slot img{left:0;top:0;width:440px;height:440px;object-fit:contain}#slot #mk{left:70px;top:70px}#wc{left:0;top:470px;width:900px;height:140px;overflow:hidden}#wc div{left:0;top:27px;white-space:nowrap;color:#f4a940;font-weight:700}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#stage{font-size:86px;line-height:1}#ck{left:0;top:497px;color:#fdf3e2;white-space:nowrap}#slot{left:0;top:320px;width:440px;height:440px}#slot canvas{position:absolute;left:-130px;top:-130px;width:700px;height:700px;filter:url(#mb);cursor:grab;touch-action:none}#wc{left:0;top:470px;width:900px;height:140px;overflow:hidden}#wc div{left:0;top:27px;white-space:nowrap;color:#f4a940;font-weight:700}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>Object flip</span></header>
-<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:radial-gradient(circle at 46% 50%,#7b4d66 0,#4a2438 38%,#1c0d14 100%)"></div><div id="ck">Autopilot knows</div><div id="slot"><div id="mk"></div></div><div id="wc"></div></div>
+<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:radial-gradient(circle at 46% 50%,#7b4d66 0,#4a2438 38%,#1c0d14 100%)"></div><div id="ck">Autopilot knows</div><div id="slot"><canvas id="gl" width="1400" height="1400"></canvas></div><div id="wc"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur id="mbb" stdDeviation="0 0"/></filter></svg>
 <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
-<script src="anim.js"></script><script>
-const W=1920,H=1080,G=24,SW=440;$('mk').innerHTML=MARK;
-const E3=bez(.95,0,.05,1);
-const TH=[['truck','capacity.'],['pallet','the count.'],['clipboard','the paperwork.'],['phone','the driver.'],['padlock','the seal.'],['stopwatch','detention.'],['cone','the yard.'],['jack','the dock.'],[null,'freight.']];
-const imgs=TH.map(([n])=>{if(!n)return $('mk');const i=new Image();i.src='renders/things/'+n+'.png';$('slot').appendChild(i);return i;});
+<script src="anim.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=1920,H=1080,G=24,SW=440,R=Math.PI/180;
+const E3=bez(.9,0,.1,1);
+// name, word, rest yaw, rest pitch (degrees)
+const TH=[['truck','capacity.',38,10,1.12],['pallet','the count.',35,14,1],['clipboard','the paperwork.',-24,6,1.05],['phone','the driver.',-26,6,1.05],['padlock','the seal.',-26,6,1],['stopwatch','detention.',-24,6,1],['cone','the yard.',-30,14,1.1],['jack','the dock.',42,20,1.1],['mark','freight.',0,0,.8]];
+const cv=$('gl'),rn=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true});
+rn.toneMapping=THREE.ACESFilmicToneMapping;rn.toneMappingExposure=1.02;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1,.1,50);cam.position.set(0,0,2*700/440/(2*Math.tan(10*R)));
+scene.environment=new THREE.PMREMGenerator(rn).fromScene(new RoomEnvironment(),.03).texture;
+const key=new THREE.DirectionalLight(0xfff1dc,2.4);key.position.set(-3,5,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0xf4a940,1.4);rim.position.set(4,2,-5);scene.add(rim);scene.environmentIntensity=1.15;
+const ld=new GLTFLoader();
+const objs=await Promise.all(TH.map(([n],k)=>ld.loadAsync('models/'+n+'.glb').then(g=>{
+  const m=g.scene,b=new THREE.Box3().setFromObject(m),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
+  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(TH[k][4]*2/Math.max(s.y,Math.hypot(s.x,s.z)));
+  const tilt=new THREE.Group();tilt.add(piv);tilt.visible=false;scene.add(tilt);return {tilt,piv};})));
 const words=TH.map(([,w])=>el($('wc'),'',w));
-const STEP=.9,T0=.7,N=TH.length,D=.3,END=T0+N*STEP+.9;
-boot(Math.round((END+.5)*1000),W,H,t=>{
+const STEP=1.15,T0=.8,N=TH.length,D=.42,SPIN=540,END=T0+N*STEP+.9;
+let uy=0,ux=0,lastT=0;
+// yaw of whichever object is on screen at time t, in degrees, plus which one
+function pose(t){
+  let on=-1,yaw=0,sc=1;
+  for(let i=0;i<N;i++){const a=T0+i*STEP,kin=E3(p(t,a-D,a+D)),kout=i<N-1?E3(p(t,a+STEP-D,a+STEP+D)):0;
+    if(kin>.5&&kout<=.5){on=i;const drift=i<N-1?(t-a)*9:0;yaw=TH[i][2]+drift+(kin-1)*SPIN+kout*SPIN;
+      sc=L(.72,1,p(kin,.5,1))*L(1,.72,p(kout,0,.5));}}
+  return {on,yaw,sc};
+}
+function render(t){
+  lastT=t;
   const ckW=$('ck').offsetWidth,ww=words.map(d=>d.offsetWidth),out=E3(p(t,END-.1,END+.4));
   let wNow=ww[0];
-  TH.forEach((_,i)=>{const a=T0+i*STEP,kin=i?E3(p(t,a-D,a+D)):E3(p(t,a-D,a)),kout=i<N-1?E3(p(t,a+STEP-D,a+STEP+D)):out;
+  TH.forEach((_,i)=>{const a=T0+i*STEP,kin=E3(p(t,a-D,a+D)),kout=i<N-1?E3(p(t,a+STEP-D,a+STEP+D)):out;
     if(i)wNow=L(wNow,ww[i],kin);
-    words[i].style.transform=`translateY(${(1-kin)*130-kout*130}px)`;
-    const on=i?(kin>.5&&kout<=.5):(t>=a-D/2&&kout<=.5),sIn=i?p(kin,.5,1):E3(p(t,a-D/2,a+D/2)),sOut=p(kout,0,.5);
-    imgs[i].style.opacity=on?1:0;imgs[i].style.transform=`scale(${L(.55,1,sIn)*L(1,.55,sOut)})`;});
+    words[i].style.transform=`translateY(${(1-(i?kin:E3(p(t,a-D,a))))*130-kout*130}px)`;});
+  const P=pose(t),dt=.004,w=Math.abs(pose(t+dt).yaw-pose(t-dt).yaw)/(2*dt);
+  objs.forEach((o,i)=>{o.tilt.visible=i===P.on;});
+  if(P.on>=0){const o=objs[P.on];o.piv.rotation.y=(P.yaw+uy)*R;o.tilt.rotation.x=(TH[P.on][3]+ux)*R;o.tilt.scale.setScalar(P.sc*(1-out*.45));}
+  $('mbb').setAttribute('stdDeviation',(pose(t+dt).on===P.on&&pose(t-dt).on===P.on?Math.min(26,w/110):26).toFixed(1)+' 0');
+  cv.style.opacity=1-out;
+  rn.render(scene,cam);
   const x0=(W-(ckW+G+SW+G+wNow))/2;
   $('ck').style.transform=`translateX(${x0}px)`;$('ck').style.opacity=p(t,.1,.3)*(1-out);
   $('slot').style.transform=`translateX(${x0+ckW+G}px)`;$('wc').style.transform=`translateX(${x0+ckW+G+SW+G}px)`;
-});
+}
+// drag to turn the object by hand; double-click to reset
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,uy,ux];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+cv.addEventListener('pointermove',e=>{if(!drag)return;uy=drag[2]+(e.clientX-drag[0])*.6;ux=Math.max(-60,Math.min(60,drag[3]+(e.clientY-drag[1])*.4));render(lastT);});
+cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab';});
+cv.addEventListener('dblclick',()=>{uy=ux=0;render(lastT);});
+boot(Math.round((END+.5)*1000),W,H,render);
+document.body.dataset.ready=1;
 </script></body></html>
