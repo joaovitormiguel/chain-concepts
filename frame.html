@@ -1,16 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · The frame · live action</title><link rel="stylesheet" href="anim.css"><style>#ph img{opacity:0}#fr{left:0;top:0;border:3px solid #fdf3e2;background:none}#lab{left:0;top:0;font-size:46px;line-height:1;color:#fdf3e2;white-space:nowrap}#lab b{position:static;font-weight:600;color:#f4a940}#tile{left:0;top:0;background:#1c0d14}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · The frame · live action</title><link rel="stylesheet" href="anim.css"><style>#ph img{opacity:0}#fr{left:0;top:0;border:3px solid #fdf3e2;background:none}#lab{text-shadow:0 2px 24px rgba(0,0,0,.45);left:0;top:0;font-size:46px;line-height:1;color:#fdf3e2;white-space:nowrap}#lab b{position:static;font-weight:600;color:#f4a940}#tile{left:0;top:0;background:#1c0d14}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>The frame · live action</span></header>
 <div class="frame" id="frame"><div id="stage"><div class="fill" style="background:#e4dfd3"></div><div id="tile"></div><div id="ph" class="fill"></div><div id="fr"></div><div id="lab"></div></div></div>
 <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
 <script src="anim.js"></script><script>
 const W=1920,H=1080;
-const SH=[['dock',[1010,150,640,700],'the dock.'],['comms',[650,380,600,520],'the driver.'],['docs',[560,250,760,560],'the paperwork.'],['tracking',[740,430,460,420],'the lane.'],['booking',[880,260,600,500],'the hookup.']];
+const SH=[['dock',[1010,150,640,700],'the dock.'],['comms',[650,380,600,520],'the driver.'],['docs',[980,330,620,520],'the paperwork.'],['tracking',[740,430,460,420],'the lane.'],['booking',[880,260,600,500],'the hookup.']];
 const HOP=[['sourcing',[260,560,470,310]],['exceptions',[1180,150,400,500]],['dock',[740,380,440,300]]];
 const C=[750,415,420,250];
-const ims={};[...SH,...HOP].forEach(([k])=>{if(!ims[k]){ims[k]=mk(PH[k],'cover');$('ph').appendChild(ims[k]);}});
+const ims={};[...SH,...HOP].forEach(([k])=>{if(!ims[k]){ims[k]=mk(PH[k],'cover');$('ph').appendChild(ims[k]);}});el($('ph'),'fill').style.background='linear-gradient(120deg,rgba(10,5,8,.62),rgba(10,5,8,.28))';
 const mix=(a,b,k)=>a.map((v,i)=>L(v,b[i],k));
 const S0=1.1,SD=1.3,S1=S0+SD*SH.length,HD=.75;
-boot(12200,W,H,t=>{
+boot(11300,W,H,t=>{
   let R=C,img=null,word='freight.',full=false,push=1,out=false;
   if(t<S0){const k=E(p(t,.65,1.05));R=mix(C,[0,0,W,H],k);if(k>.5){img=SH[0][0];full=true;}}
   if(t>=S0&&t<S1){const i=Math.floor((t-S0)/SD),loc=t-S0-i*SD,prev=i?SH[i-1][1]:[0,0,W,H];full=true;out=true;img=SH[i][0];word=SH[i][2];push=1.03+.06*(loc/SD);

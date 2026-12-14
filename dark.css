@@ -1,0 +1,10 @@
+:root{--ink:#eee!important;--cream:#000!important;--line:rgba(255,255,255,.16)!important;--mute:rgba(255,255,255,.55)!important;--display:'Avenir Next','Figtree','Helvetica Neue',Arial,sans-serif!important;--mono:-apple-system,'Helvetica Neue',Arial,sans-serif!important}
+html{background:#000!important;color:#eee!important}
+.display{font-style:normal!important;font-weight:600!important;letter-spacing:-.03em;line-height:1!important}
+.hl{background:none!important;color:#f4a940}
+.topbar{border:0!important;text-transform:none!important;font-size:13px!important;letter-spacing:0!important}
+.topbar a{text-decoration:none;opacity:.6}
+.lede,footer,.notes,#bank{display:none!important}
+h1.display{font-size:clamp(36px,4.5vw,64px)!important;margin-top:8px!important}
+h2.display{font-size:clamp(28px,3vw,44px)!important}
+main .cols{display:none!important}

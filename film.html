@@ -5,7 +5,7 @@
 <script src="anim.js"></script><script>
 const W=1080,H=1920,CX=540,CY=960;$('mk').innerHTML=MARK;
 const keys=['sourcing','comms','docs','tracking','dock','booking','exceptions'];
-const PA=[[200,330,310,390,-5],[870,300,270,340,6],[130,1010,240,300,4],[950,1060,250,320,-4],[260,1590,310,390,3],[840,1600,290,360,-5]];
+const PA=[[200,330,310,390,-5],[870,300,270,340,6],[150,1290,230,290,4],[940,1270,240,300,-4],[330,1660,300,380,3],[800,1670,280,350,-5]];
 const PB=[[230,250,260,330,3],[820,230,300,380,-4],[170,1500,280,350,-3],[900,1480,260,330,5],[520,1700,240,300,2],[560,200,0,0,0]];
 const cards=PA.map((_,j)=>{const d=el($('cards'),'card');d.appendChild(mk(PH[keys[j]]));const c=el($('cards'),'chk','✓');return {d,c};});
 const solo=$('solo');solo.appendChild(mk(PH.dock));
@@ -26,9 +26,9 @@ boot(11500,W,H,t=>{
   const so=O(p(t,4.15,5.0)),sOut=E(p(t,5.3,5.6));
   box(solo,CX,1010+L(0,1700,sOut),560,740,48,0,L(.5,1,so),`perspective(1600px) rotateY(${L(-80,-14,so)+10*p(t,4.9,5.6)}deg)`);solo.style.opacity=(t>=4.15&&t<5.65)?1:0;
   const tp=O(p(t,4.5,4.9));$('sop').style.opacity=p(t,4.5,4.6)*(1-p(t,5.3,5.4));$('sop').style.transform=`translateY(${L(70,0,tp)}px)`;
-  const fi=E(p(t,5.5,6.0)),fs=L(1500,0,fi)+L(260,-260,p(t,5.5,7.1)),zo=E(p(t,7.1,7.5));
-  fan.forEach((d,i)=>{box(d,CX+(i-3)*178+fs,930,380,500,36,0,1,'perspective(1500px) rotateY(-50deg)');d.style.opacity=(t>=5.5&&t<7.12)?1:0;d.style.zIndex=10-i;});
-  $('fanT').style.opacity=p(t,5.9,6.0)*(1-p(t,7.05,7.12));$('fanT').style.transform=`translateY(${L(60,0,O(p(t,5.9,6.3)))}px)`;
+  const fi=E(p(t,5.05,5.55)),fs=L(1500,0,fi)+L(260,-260,p(t,5.3,7.1)),zo=E(p(t,7.1,7.5));
+  fan.forEach((d,i)=>{box(d,CX+(i-3)*178+fs,930,380,500,36,0,1,'perspective(1500px) rotateY(-50deg)');d.style.opacity=(t>=5.05&&t<7.5)?1:0;d.style.zIndex=10-i;});
+  $('fanT').style.opacity=p(t,5.7,5.8)*(1-p(t,7.1,7.25));$('fanT').style.transform=`translateY(${L(60,0,O(p(t,5.7,6.1)))}px)`;
   box($('zoom'),CX,L(930,CY,zo),L(380,W,zo),L(500,H,zo),L(36,0,zo),0,1,`perspective(1500px) rotateY(${L(-50,0,zo)}deg)`);$('zoom').style.opacity=(t>=7.1&&t<8.3)?1:0;
   const tg=O(p(t,7.5,7.8));$('tag').style.transform=`translate(${CX}px,1500px) scale(${tg})`;$('tag').style.opacity=(t>=7.5&&t<8.3)?1:0;
   $('kin').style.opacity=(t>=8.3&&t<10.4)?1:0;rows.forEach((d,r)=>{const u=(t-8.3)*260*(r%2?1:-1);d.style.transform=`translateX(${-1400+u+(r*137%400)}px)`;});

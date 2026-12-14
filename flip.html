@@ -1,19 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#row{left:0;top:0;width:1080px;height:1350px;display:flex;align-items:center;justify-content:center;font-size:92px;color:#1c0d14;line-height:1}#row>*{position:relative;flex:none;white-space:nowrap}#slot{height:400px}#slot img{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px;object-fit:contain}#fr{overflow:hidden;color:#c97a08}#lab{left:0;top:0;font:500 30px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1c0d14;width:400px;text-align:center}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#stage{font-size:100px;line-height:1}#ck{left:0;top:490px;width:650px;text-align:right;color:#fdf3e2;white-space:nowrap}#slot{left:670px;top:320px;width:440px;height:440px}#slot img{left:0;top:0;width:440px;height:440px;object-fit:contain}#slot #mk{left:70px;top:70px}#wc{left:1130px;top:470px;width:790px;height:140px;overflow:hidden}#wc div{left:0;top:20px;white-space:nowrap;color:#f4a940;font-weight:700}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>Object flip</span></header>
-<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:var(--dock)"></div><div id="row"><span>Chain knows</span><div id="slot"></div><span id="fr">&nbsp;freight.</span></div><div id="lab"></div><div id="mk"></div></div></div>
+<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:radial-gradient(circle at 46% 50%,#7b4d66 0,#4a2438 38%,#1c0d14 100%)"></div><div id="ck">Chain knows</div><div id="slot"><div id="mk"></div></div><div id="wc"></div></div>
 <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
 <script src="anim.js"></script><script>
-const W=1080,H=1350;$('mk').innerHTML=MARK;
-const TH=[['truck','capacity'],['pallet','the count'],['clipboard','the paperwork'],['phone','the driver'],['padlock','the seal'],['stopwatch','detention'],['cone','the yard'],['jack','the dock']];
-const imgs=TH.map(([n])=>{const i=new Image();i.src='renders/things/'+n+'.png';i.onerror=()=>i.style.visibility='hidden';$('slot').appendChild(i);return i;});
-const fr=$('fr');const FW=fr.scrollWidth+4;const STEP=.44,T0=.5,T1=T0+STEP*TH.length;
-boot(6800,W,H,t=>{
-  const idx=Math.floor((t-T0)/STEP),loc=(t-T0)-idx*STEP,kc=E(p(t,T1,T1+.35));
-  $('slot').style.width=(t<T0?L(0,400,E(p(t,.15,.5))):L(400,0,kc))+'px';fr.style.width=L(0,FW,kc)+'px';
-  imgs.forEach((im,i)=>{const on=i===idx&&t<T1;im.style.opacity=on?1:0;if(on)im.style.transform=`rotate(${i%2?7:-7}deg) scale(${L(1.35,1,O(p(loc,0,.22)))})`;});
-  const sr=$('slot').getBoundingClientRect(),st=$('stage').getBoundingClientRect(),sc=st.width/W;
-  $('lab').textContent=idx>=0&&idx<TH.length?TH[idx][1]:'';$('lab').style.transform=`translate(${(sr.left-st.left)/sc+(sr.width/sc-400)/2}px,900px)`;$('lab').style.opacity=t>=T0&&t<T1?1:0;
-  $('row').style.transform=`translateY(${L(0,-70,E(p(t,T1+.3,T1+.65)))}px)`;
-  markAt($('mk'),540,880,.55*O(p(t,T1+.4,T1+.75))*(1-E(p(t,6.4,6.7))));
+const W=1920,H=1080;$('mk').innerHTML=MARK;
+const TH=[['truck','capacity.'],['pallet','the count.'],['clipboard','the paperwork.'],['phone','the driver.'],['padlock','the seal.'],['stopwatch','detention.'],['cone','the yard.'],['jack','the dock.'],[null,'freight.']];
+const imgs=TH.map(([n])=>{if(!n)return $('mk');const i=new Image();i.src='renders/things/'+n+'.png';$('slot').appendChild(i);return i;});
+const words=TH.map(([,w])=>el($('wc'),'',w));
+const STEP=.5,T0=.5,N=TH.length;
+boot(7000,W,H,t=>{
+  const out=E(p(t,6.55,6.9));
+  TH.forEach((_,i)=>{const a=T0+i*STEP,kin=E(p(t,a-.14,a+.14)),kout=i<N-1?E(p(t,a+STEP-.14,a+STEP+.14)):out;
+    words[i].style.transform=`translateY(${(1-kin)*130-kout*130}px)`;
+    const on=t>=a&&(i===N-1?t<6.9:t<a+STEP),sc=L(.6,1,O(p(t,a,a+.2)))*(i===N-1?1-out:1);
+    imgs[i].style.opacity=on?1:0;imgs[i].style.transform=`scale(${sc})`;});
+  $('ck').style.opacity=p(t,.1,.25)*(1-out);$('ck').style.transform=`translateX(${L(-60,0,O(p(t,.1,.5)))}px)`;
 });
 </script></body></html>
