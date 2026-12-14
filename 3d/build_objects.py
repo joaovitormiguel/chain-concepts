@@ -144,7 +144,9 @@ def finish(name, i):
     for o in cur:
         o.select_set(True)
     bpy.context.view_layer.objects.active = cur[0]
-    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name + '.glb'), export_format='GLB', use_selection=True, export_apply=True)
+    # truck and pallet in models/ are generated meshes (see clean_generated.py); don't overwrite them
+    if name not in ('truck', 'pallet'):
+        bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name + '.glb'), export_format='GLB', use_selection=True, export_apply=True)
     col = bpy.data.collections.new(name)
     SC.children.link(col)
     for o in cur:

@@ -12,7 +12,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const W=1920,H=1080,G=24,SW=440,R=Math.PI/180;
 const E3=bez(.9,0,.1,1);
 // name, word, rest yaw, rest pitch (degrees)
-const TH=[['truck','capacity.',38,10,1.12],['pallet','the count.',35,14,1],['clipboard','the paperwork.',-24,6,1.05],['phone','the driver.',-26,6,1.05],['padlock','the seal.',-26,6,1],['stopwatch','detention.',-24,6,1],['cone','the yard.',-30,14,1.1],['jack','the dock.',42,20,1.1],['mark','freight.',0,0,.8]];
+const TH=[['truck','capacity.',38,10,1.12],['pallet','the count.',35,14,.86],['clipboard','the paperwork.',-24,6,1.05],['phone','the driver.',-26,6,1.05],['padlock','the seal.',-26,6,1],['stopwatch','detention.',-24,6,1],['cone','the yard.',-30,14,1.1],['jack','the dock.',42,20,1.1],['mark','freight.',0,0,.8]];
 const cv=$('gl'),rn=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true});
 rn.toneMapping=THREE.ACESFilmicToneMapping;rn.toneMappingExposure=1.02;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1,.1,50);cam.position.set(0,0,2*700/440/(2*Math.tan(10*R)));
