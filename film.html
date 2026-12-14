@@ -1,40 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Photo-card film</title><link rel="stylesheet" href="anim.css"><style>#stage .big{font-size:128px}#chk{display:none}.chk{left:0;top:0;width:76px;height:76px;margin:-38px;border-radius:50%;background:#f4a940;color:#1c0d14;font-size:44px;line-height:76px;text-align:center;letter-spacing:0}.krow{left:0;font-size:170px;line-height:1;white-space:nowrap;color:#421f30}.tag{left:0;top:0;width:340px;height:104px;margin:-52px 0 0 -170px;border-radius:52px;background:#f4a940;color:#1c0d14;font-size:50px;line-height:104px;text-align:center}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Photo-card film</title><link rel="stylesheet" href="anim.css"><style>#stage .big{font-size:128px}#cards{perspective:1700px;transform-style:preserve-3d}.cw{left:0;top:0}.cw .card{width:100%;height:100%;border-radius:34px;box-shadow:0 40px 90px rgba(0,0,0,.35)}.cw .chk{left:auto;right:-24px;top:-24px;width:76px;height:76px;border-radius:50%;background:#f4a940;color:#1c0d14;font-size:44px;line-height:76px;text-align:center;letter-spacing:0}.fc{box-shadow:0 30px 70px rgba(28,13,20,.3)}#kw{left:-400px;top:0;width:1880px;height:1920px;transform:perspective(1500px) rotateY(-24deg) rotateX(10deg) scale(1.25)}.krow{left:0;font-size:170px;line-height:1;white-space:nowrap;color:#421f30}.tag{left:0;top:0;width:340px;height:104px;margin:-52px 0 0 -170px;border-radius:52px;background:#f4a940;color:#1c0d14;font-size:50px;line-height:104px;text-align:center}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>Photo-card film</span></header>
-<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:var(--dock)"></div><div id="f1" class="circ" style="background:var(--plum)"></div><div id="cards" class="fill"></div><div id="hl" class="c big" style="top:820px;color:var(--dock);line-height:1.02;white-space:normal">Chain knows<br><span style="position:static;color:var(--gold)">freight.</span></div><div id="stat" class="fill"><div class="c" style="top:700px;font-size:400px;color:var(--gold);letter-spacing:-.05em">85%</div><div class="c" style="top:1110px;font-size:68px;color:var(--dock)">of tracking, touchless.</div></div><div id="f2" class="circ" style="background:var(--dock)"></div><div id="sop" class="c" style="top:330px;font-size:96px;color:var(--plum)">Teach it your SOPs.</div><div id="solo" class="card"></div><div id="fan" class="fill"></div><div id="fanT" class="c" style="top:1500px;font-size:84px;color:var(--plum)">Every load. Every step.</div><div id="zoom" class="card"></div><div id="tag" class="tag">Handled.</div><div id="kin" class="fill" style="background:var(--dock)"></div><div id="f3" class="circ" style="background:var(--night)"></div><div id="mk"></div><div id="end" class="c" style="top:1180px;font-size:76px;color:var(--dock)">Chain knows <span style="position:static;color:var(--gold)">freight.</span></div><div id="end2" class="c" style="top:1290px;font-size:44px;color:var(--dock);opacity:.7">Your team knows people.</div></div></div>
+<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:var(--dock)"></div><div id="f1" class="circ" style="background:var(--plum)"></div><div id="cards" class="fill"></div><div id="hl" class="c big" style="top:820px;color:var(--dock);line-height:1.02;white-space:normal">Chain knows<br><span style="position:static;color:var(--gold)">freight.</span></div><div id="stat" class="fill"><div class="c" style="top:700px;font-size:400px;color:var(--gold);letter-spacing:-.05em">85%</div><div class="c" style="top:1110px;font-size:68px;color:var(--dock)">of tracking, touchless.</div></div><div id="f2" class="circ" style="background:var(--dock)"></div><div id="sop" class="c" style="top:330px;font-size:96px;color:var(--plum)">Teach it your SOPs.</div><div id="fan" class="fill"></div><div id="fanT" class="c" style="top:1500px;font-size:84px;color:var(--plum)">Every load. Every step.</div><div id="zoom" class="card"></div><div id="tag" class="tag">Handled.</div><div id="kin" class="fill" style="background:var(--dock);overflow:hidden"><div id="kw"></div></div><div id="f3" class="circ" style="background:var(--night)"></div><div id="mk"></div><div id="end" class="c" style="top:1180px;font-size:76px;color:var(--dock)">Chain knows <span style="position:static;color:var(--gold)">freight.</span></div><div id="end2" class="c" style="top:1290px;font-size:44px;color:var(--dock);opacity:.7">Your team knows people.</div></div>
 <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
 <script src="anim.js"></script><script>
 const W=1080,H=1920,CX=540,CY=960;$('mk').innerHTML=MARK;
-const keys=['sourcing','comms','docs','tracking','dock','booking','exceptions'];
-const PA=[[200,330,310,390,-5],[870,300,270,340,6],[150,1290,230,290,4],[940,1270,240,300,-4],[330,1660,300,380,3],[800,1670,280,350,-5]];
-const PB=[[230,250,260,330,3],[820,230,300,380,-4],[170,1500,280,350,-3],[900,1480,260,330,5],[520,1700,240,300,2],[560,200,0,0,0]];
-const cards=PA.map((_,j)=>{const d=el($('cards'),'card');d.appendChild(mk(PH[keys[j]]));const c=el($('cards'),'chk','✓');return {d,c};});
-const solo=$('solo');solo.appendChild(mk(PH.dock));
-const fan=keys.map(k=>{const d=el($('fan'),'card');d.appendChild(mk(PH[k]));return d;});
+const E3=bez(.92,0,.06,1);
+const ck=['sourcing','comms','docs','tracking','booking','exceptions'];
+// x, y, z, rotateY, rotateX  (card 330x410)
+const PA=[[215,345,-260,24,-8],[880,300,-520,-26,-6],[150,1400,-80,28,6],[950,1370,-380,-22,8],[330,1760,100,16,12],[800,1780,-220,-20,12]];
+const PB=[[235,255,-140,-16,-6],[835,235,-440,20,-8],[160,1510,80,-22,8],[910,1490,-320,24,6],[540,1740,-60,0,14],[540,150,-1400,0,0]];
+const cards=ck.map((k,j)=>{const d=el($('cards'),'cw');d.style.width='330px';d.style.height='410px';el(d,'card').appendChild(mk(PH[k]));const c=el(d,'chk','✓');return {d,c};});
+const fk=['sourcing','comms','docs','dock','tracking','booking','exceptions'],ZI=1;
+const fan=fk.map(k=>{const d=el($('fan'),'card fc');d.appendChild(mk(PH[k]));return d;});
 $('zoom').appendChild(mk(PH.comms));
-const rows=[0,1,2,3,4,5].map(r=>{const d=el($('kin'),'krow','live in 45 days · live in 45 days · live in 45 days · live in 45 days');d.style.top=(330+r*215)+'px';if(r===2||r===3)d.style.color='#8a560b';return d;});
-boot(11500,W,H,t=>{
-  const m0=1-E(p(t,.65,.95)),m1=O(p(t,9.95,10.3));markAt($('mk'),CX,t<5?CY:900,t<5?m0:m1);
-  circ($('f1'),CX,CY,L(0,1300,E(p(t,.7,1.1))));
-  const kr=E(p(t,2.6,2.95)),kx=E(p(t,4.0,4.35)),dr=1+.05*p(t,.9,4.3);
-  $('cards').style.transform=`scale(${dr})`;$('cards').style.transformOrigin='50% 50%';
-  cards.forEach(({d,c},j)=>{const a=.9+j*.035,ki=E(p(t,a,a+.45)),A=PA[j],B=PB[j],x=L(A[0],B[0],kr),y=L(A[1],B[1],kr),w=L(A[2],B[2]||A[2],kr),h=L(A[3],B[3]||A[3],kr),rot=L(A[4],B[4],kr),k=ki*(1-kx),fx=CX+(x-CX)*3,fy=CY+(y-CY)*3;
-    const X=L(fx,x,k),Y=L(fy,y,k);box(d,X,Y,w,h,34,rot);d.style.opacity=(t>=.9&&t<4.4&&!(j===5&&kr>.5))?1:0;
-    const ck=(j%3!==1)?O(p(t,3.0+j*.06,3.3+j*.06))*(1-kx):0;c.style.transform=`translate(${X+w/2-18}px,${Y-h/2+18}px) scale(${ck})`;});
-  const hi=O(p(t,1.0,1.5));$('hl').style.opacity=p(t,1.0,1.1)*(t<2.6?1:0);$('hl').style.transform=`translateY(${L(80,0,hi)}px)`;
-  const si=O(p(t,2.6,3.0));$('stat').style.opacity=(t>=2.6&&t<4.0)?1:0;$('stat').style.transform=`scale(${L(.7,1,si)})`;
-  circ($('f2'),CX,CY,L(0,1300,E(p(t,4.0,4.35))));
-  const so=O(p(t,4.15,5.0)),sOut=E(p(t,5.3,5.6));
-  box(solo,CX,1010+L(0,1700,sOut),560,740,48,0,L(.5,1,so),`perspective(1600px) rotateY(${L(-80,-14,so)+10*p(t,4.9,5.6)}deg)`);solo.style.opacity=(t>=4.15&&t<5.65)?1:0;
-  const tp=O(p(t,4.5,4.9));$('sop').style.opacity=p(t,4.5,4.6)*(1-p(t,5.3,5.4));$('sop').style.transform=`translateY(${L(70,0,tp)}px)`;
-  const fi=E(p(t,5.05,5.55)),fs=L(1500,0,fi)+L(260,-260,p(t,5.3,7.1)),zo=E(p(t,7.1,7.5));
-  fan.forEach((d,i)=>{box(d,CX+(i-3)*178+fs,930,380,500,36,0,1,'perspective(1500px) rotateY(-50deg)');d.style.opacity=(t>=5.05&&t<7.5)?1:0;d.style.zIndex=10-i;});
-  $('fanT').style.opacity=p(t,5.7,5.8)*(1-p(t,7.1,7.25));$('fanT').style.transform=`translateY(${L(60,0,O(p(t,5.7,6.1)))}px)`;
-  box($('zoom'),CX,L(930,CY,zo),L(380,W,zo),L(500,H,zo),L(36,0,zo),0,1,`perspective(1500px) rotateY(${L(-50,0,zo)}deg)`);$('zoom').style.opacity=(t>=7.1&&t<8.3)?1:0;
-  const tg=O(p(t,7.5,7.8));$('tag').style.transform=`translate(${CX}px,1500px) scale(${tg})`;$('tag').style.opacity=(t>=7.5&&t<8.3)?1:0;
-  $('kin').style.opacity=(t>=8.3&&t<10.4)?1:0;rows.forEach((d,r)=>{const u=(t-8.3)*260*(r%2?1:-1);d.style.transform=`translateX(${-1400+u+(r*137%400)}px)`;});
-  circ($('f3'),CX,CY,L(0,1300,E(p(t,9.7,10.05))));
-  const e1=O(p(t,10.15,10.5));$('end').style.opacity=p(t,10.15,10.25)*(1-p(t,11.3,11.45));$('end').style.transform=`translateY(${L(50,0,e1)}px)`;
-  $('end2').style.opacity=.7*p(t,10.35,10.5)*(1-p(t,11.3,11.45));
-  if(t>=11.3)markAt($('mk'),CX,900,1);
+const rows=[0,1,2,3,4,5,6,7].map(r=>{const d=el($('kw'),'krow','live in 45 days · live in 45 days · live in 45 days · live in 45 days · live in 45 days');d.style.top=(60+r*225)+'px';if(r===3||r===4)d.style.color='#8a560b';return d;});
+const ORD=[4,2,5,1,6,0];
+const T_IN=1.2,T_RE=3.7,T_OUT=6.3,T_SOLO=7.0,T_LINE=9.2,T_ZOOM=12.2,T_KIN=14.0,T_END=15.7;
+boot(17900,W,H,t=>{
+  markAt($('mk'),CX,t<8?CY:900,t<8?1-E3(p(t,.7,1.15)):O(p(t,T_END+.3,T_END+.7)));
+  circ($('f1'),CX,CY,L(0,1300,E3(p(t,.75,1.4))));
+  const dz=160*p(t,T_IN,T_OUT+1);
+  cards.forEach(({d,c},j)=>{const A=PA[j],B=PB[j],a=T_IN+j*.1,ki=E3(p(t,a,a+1.0)),b=T_RE+j*.07,kr=E3(p(t,b,b+.95)),o=T_OUT+j*.07,ko=E3(p(t,o,o+.85));
+    let x=L(A[0],B[0],kr),y=L(A[1],B[1],kr),z=L(A[2],B[2],kr)+dz,ry=L(A[3],B[3],kr),rx=L(A[4],B[4],kr);
+    x=L(CX+(x-CX)*.15,x,ki);y=L(CY+(y-CY)*.15,y,ki);z=L(-3200,z,ki);ry+=L(70,0,ki);
+    x=L(x,CX+(x-CX)*2.4,ko);y=L(y,CY+(y-CY)*2.4,ko);z=L(z,1300,ko);ry=L(ry,ry*2.2,ko);
+    d.style.transform=`translate3d(${x-165}px,${y-205}px,${z}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+    d.style.opacity=(t>=a&&t<o+.85)?p(t,a,a+.2)*(j===5?1-p(kr,.3,.7):1):0;
+    c.style.transform=`scale(${(j%3!==1)?O(p(t,5.0+j*.09,5.35+j*.09)):0})`;});
+  $('hl').style.opacity=p(t,1.7,1.9)*(1-p(t,T_RE,T_RE+.3));$('hl').style.transform=`translateY(${L(90,0,O(p(t,1.7,2.4)))-90*E3(p(t,T_RE,T_RE+.5))}px)`;
+  const si=E3(p(t,T_RE+.25,T_RE+1.05)),so=E3(p(t,T_OUT,T_OUT+.5));$('stat').style.opacity=p(si,.3,.6)*(1-p(so,.4,.8));$('stat').style.transform=`scale(${L(.55,1,si)*L(1,1.6,so)})`;
+  circ($('f2'),CX,CY,L(0,1300,E3(p(t,T_OUT+.2,T_OUT+.9))));
+  // solo card turns in, then becomes the middle card of the line
+  const drift=L(60,-90,p(t,T_LINE,T_ZOOM+.4)),lx=i=>CX+(i-3)*176+drift;
+  const s1=E3(p(t,T_SOLO,T_SOLO+1.0)),s2=E3(p(t,T_LINE,T_LINE+.9)),solo=fan[3];
+  const pose=(d,x,y,w,h,r,z,ry)=>box(d,x,y,w,h,r,0,1,`perspective(1600px) translateZ(${z}px) rotateY(${ry}deg)`);
+  pose(solo,L(CX,lx(3),s2),L(1010,930,s2),L(560,380,s2),L(740,500,s2),L(48,36,s2),L(-1500,0,s1),L(L(-110,-18,s1)-8*p(t,T_SOLO+1,T_LINE),-50,s2));
+  solo.style.opacity=t>=T_SOLO?1:0;solo.style.zIndex=10;
+  $('sop').style.opacity=p(t,T_SOLO+.5,T_SOLO+.7)*(1-p(t,T_LINE-.1,T_LINE+.15));$('sop').style.transform=`translateY(${L(70,0,O(p(t,T_SOLO+.5,T_SOLO+1.1)))}px)`;
+  const zo=E3(p(t,T_ZOOM,T_ZOOM+1.0));
+  fan.forEach((d,i)=>{if(i!==3){const n=ORD.indexOf(i),a=T_LINE+.25+n*.11,k=E3(p(t,a,a+.9));
+      pose(d,lx(i)+L(1300,0,k),930,380,500,36,L(-900,0,k),L(-85,-50,k));d.style.opacity=(t>=a&&!(i===ZI&&t>=T_ZOOM))?1:0;d.style.zIndex=10+(3-i);}
+    if(t>=T_ZOOM&&i!==ZI){const n=Math.abs(i-ZI),a=T_ZOOM+n*.05,k=E3(p(t,a,a+.75));const cur=i===3?[lx(3),-50]:[lx(i),-50];
+      pose(d,cur[0]+L(0,1500,k),930,380,500,36,L(0,-600,k),-50);d.style.opacity=k<1?1:0;}});
+  $('fanT').style.opacity=p(t,T_LINE+.9,T_LINE+1.1)*(1-p(t,T_ZOOM,T_ZOOM+.2));$('fanT').style.transform=`translateY(${L(60,0,O(p(t,T_LINE+.9,T_LINE+1.4)))}px)`;
+  pose($('zoom'),L(lx(ZI),CX,zo),L(930,CY,zo),L(380,W,zo),L(500,H,zo),L(36,0,zo),0,L(-50,0,zo));$('zoom').style.opacity=(t>=T_ZOOM&&t<T_KIN+.6)?1:0;$('zoom').style.zIndex=30;
+  const tg=O(p(t,T_ZOOM+1.0,T_ZOOM+1.35));$('tag').style.transform=`translate(${CX}px,1500px) scale(${tg})`;$('tag').style.opacity=(t>=T_ZOOM+1&&t<T_KIN+.6)?1:0;
+  // type wall wipes in as a tilted plane
+  const kk=E3(p(t,T_KIN,T_KIN+.6));$('kin').style.clipPath=`inset(0 0 0 ${(1-kk)*100}%)`;$('kin').style.opacity=(t>=T_KIN&&t<T_END+.8)?1:0;
+  rows.forEach((d,r)=>{const u=(t-T_KIN)*230*(r%2?1:-1);d.style.transform=`translateX(${-1500+u+(r*137%400)}px)`;});
+  circ($('f3'),CX,CY,L(0,1300,E3(p(t,T_END,T_END+.6))));
+  const e1=O(p(t,T_END+.6,T_END+1.0));$('end').style.opacity=p(t,T_END+.6,T_END+.75)*(1-p(t,17.7,17.85));$('end').style.transform=`translateY(${L(50,0,e1)}px)`;
+  $('end2').style.opacity=.7*p(t,T_END+.85,T_END+1.0)*(1-p(t,17.7,17.85));
 });
 </script></body></html>
