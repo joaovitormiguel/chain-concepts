@@ -38,3 +38,5 @@ Full prompts are stored with each creation in OpenArt.
 
 ## 2026-12-14 · brand touchpoints (nano-banana-2 image2image with the logo as reference, OpenArt "Personal Project")
 In `renders/brand/`: trailer `2ucuG3gHbZFi9a1CeVXz`, billboard `nOubCo8dmwrsM9njKx0b`, jacket `XBMGvrmSbrJ5Y9wBimhf`, cap `dU71o80uDPARA0gKeK8c`, cards `Z0dLr58VI3NGuDSby1Sc`, hardhat `VzcBwvzWBILKtRMJkdqc`, tape `TOOd6qb6JKFTxufMelZv`, booth `HIDvfOvbxLQw016kWc4i`, thermos `cBodlxACMfc2fgItCtJC`, poster `G1qDhYtB4x16Hd5tOAWA` (re-roll; first take `eN3b732fWtbD4Pf9DolD` doubled the word "knows"), tee `3nAPRXfRvoBNL6XpBVTz`, strap `MKOvWH8sbaHw2Jlpd9Z9`, lanyard `hpildLxosduGLqcR9d1M`. Logo reference upload id `ZfklDlR4wfQcwVe5oKOS`.
+
+Same day, line changed to "Autopilot knows": re-rendered billboard `1n7eOU9SQsXby20o0XLj`, booth `oxPRGTatwbaSqfgmCScl`, poster `AkmMByOlm6moRfxWB6xU` (a stray full stop after "knows" was retouched out locally), tee `dQF0YKpWMUHVBVfh6vdk`.

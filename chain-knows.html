@@ -56,8 +56,8 @@ h4{font:600 11px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;m
 .cap{position:absolute;font:500 1.15cqw/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.66)}
 
 /* 1 reel */
-.rl-h{position:absolute;left:6cqw;top:25.1cqw;font-size:6cqw;color:#fff}
-.rl-vp{position:absolute;left:43.5cqw;top:0;width:52cqw;height:100%;perspective:95cqw;perspective-origin:0% 50%}
+.rl-h{position:absolute;left:3cqw;top:25.1cqw;font-size:6cqw;color:#fff}
+.rl-vp{position:absolute;left:46.5cqw;top:0;width:52cqw;height:100%;perspective:95cqw;perspective-origin:0% 50%}
 .rl-ring{position:absolute;left:0;top:50%;width:100%;height:0;transform-style:preserve-3d}
 .rl-face{position:absolute;left:0;top:-4.6cqw;height:9.2cqw;padding:0 1.6cqw .5cqw;display:flex;align-items:center;border-radius:1.1cqw;background:linear-gradient(180deg,var(--gtop),var(--gbot));color:var(--night);font:600 6cqw/1 var(--chain);letter-spacing:-.045em;backface-visibility:hidden;white-space:nowrap}
 .rl-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--plum) 10%,rgba(66,31,48,.55) 30%,rgba(66,31,48,0) 41%,rgba(66,31,48,0) 59%,rgba(66,31,48,.55) 70%,var(--plum) 90%)}
@@ -133,7 +133,7 @@ footer.wrap{margin-top:clamp(80px,10vw,140px);padding:28px 0 40px;border-top:1px
   <div class="study">
     <div class="study-head">
       <div class="n display">B</div>
-      <div><h3>The carousel</h3><p>Straight from your Pinterest board: cards orbiting in space, one facing front. Each card is a thing Chain knows. Slower and more premium than the reel, and each card can carry more than a word (a stat, a screenshot, a photo).</p></div>
+      <div><h3>The carousel</h3><p>Straight from your Pinterest board: cards orbiting in space, one facing front. Each card is a thing Autopilot knows. Slower and more premium than the reel, and each card can carry more than a word (a stat, a screenshot, a photo).</p></div>
       <div><h4>Use it for</h4><p>The homepage "what Chain automates" section, a trade-show loop, a carousel post that mirrors the animation.</p></div>
     </div>
     <div class="stage" data-motion="carousel" style="background:var(--deep)"><div class="canvas"></div><span class="tag">Study B · The carousel · 11s</span><button class="replay">Replay</button></div>
@@ -176,7 +176,7 @@ footer.wrap{margin-top:clamp(80px,10vw,140px);padding:28px 0 40px;border-top:1px
 
 <section id="objects">
   <h2 class="display">Six card objects.</h2>
-  <p class="lede">One object per thing Chain knows, each built from the same card, the way your reference set builds a bell, a stack and a ring from one green tile. Rendered as anodized gold and plum on a plum surface, they work as a set of icons, section headers and carousel covers. First takes, except the lock, which is a second take: the first came back as three bars instead of two cards.</p>
+  <p class="lede">One object per thing Autopilot knows, each built from the same card, the way your reference set builds a bell, a stack and a ring from one green tile. Rendered as anodized gold and plum on a plum surface, they work as a set of icons, section headers and carousel covers. First takes, except the lock, which is a second take: the first came back as three bars instead of two cards.</p>
   <div class="objs" id="objs"></div>
 </section>
 
@@ -190,32 +190,32 @@ footer.wrap{margin-top:clamp(80px,10vw,140px);padding:28px 0 40px;border-top:1px
 const BANK=[
  {n:'01',stage:'Source',word:'sourcing.',broker:'capacity',proof:'Your carriers first. The board last.',
   fast:['backhauls','deadhead','lanes','your carrier network','load boards','MC numbers','vetting','dry van, reefer, flatbed','who ran this lane last'],
-  lines:["Chain knows who's empty in Dallas.","Chain knows your carriers come first.","Chain knows the board is the last resort."],
+  lines:["Autopilot knows who's empty in Dallas.","Autopilot knows your carriers come first.","Autopilot knows the board is the last resort."],
   seed:"An empty trailer, doors open, at dusk. A truck heading home with nothing on it. A carrier's phone lighting up on the dash.",
   obj:['The hand','A fan of cards with one pulled forward: the right carrier, picked.']},
  {n:'02',stage:'Book',word:'booking.',broker:'the rate',proof:'Inside your rate rules, every time.',
   fast:['rate cons','spot rates','counteroffers','your guardrails','tenders','carrier packets','insurance certs','double brokering','$1,800'],
-  lines:["Chain knows $1,800 is inside your rules.","Chain knows when to counter.","Chain knows a double broker when it sees one."],
+  lines:["Autopilot knows $1,800 is inside your rules.","Autopilot knows when to counter.","Autopilot knows a double broker when it sees one."],
   seed:"A rate con on a dashboard, signed. Two phones, one deal. The handshake that's now a text.",
   obj:['The lock','Two cards locking together. It is the logo, and it is the deal.']},
  {n:'03',stage:'Track',word:'tracking.',broker:'where it is',proof:'The 2:14 AM check call, handled.',
   fast:['check calls','ETAs','ELDs','mile markers','geofences','loaded and rolling','appointment windows','hours of service'],
-  lines:["Chain knows it's 2 AM.","Chain knows the ETA before the shipper asks.","Chain knows \"five minutes out\" can mean forty."],
+  lines:["Autopilot knows it's 2 AM.","Autopilot knows the ETA before the shipper asks.","Autopilot knows \"five minutes out\" can mean forty."],
   seed:"Mile markers at night. Chevron signs flaring in headlights (already rendered: frame D). A dash glowing in a dark cab.",
   obj:['The lane','Cards in a line like stepping stones, one lit: where the load is now.']},
  {n:'04',stage:'Communicate',word:'communication.',broker:'who to tell',proof:"One thread per load, in the driver's language.",
   fast:['texts','emails','shipper updates','one thread per load','Spanish','after hours','the dispatcher\'s name','share links'],
-  lines:["Chain knows who to tell.","Chain knows Spanish.","Chain knows the shipper hates surprises."],
+  lines:["Autopilot knows who to tell.","Autopilot knows Spanish.","Autopilot knows the shipper hates surprises."],
   seed:"A driver's thumb mid-reply (already rendered: frame B). A headset left on an empty desk. Two phones lit across a truck stop.",
   obj:['The thread','Two cards leaning toward each other like speech bubbles, mid-conversation.']},
  {n:'05',stage:'Resolve',word:'exceptions.',broker:'plan B',proof:'Caught early. Fixed, or handed to you.',
   fast:['detention','layovers','breakdowns','TONUs','missed appointments','reschedules','reefer alarms','weather','lumpers'],
-  lines:["Chain knows plan B.","Chain knows a 6 AM appointment won't wait.","Chain knows when to call you."],
+  lines:["Autopilot knows plan B.","Autopilot knows a 6 AM appointment won't wait.","Autopilot knows when to call you."],
   seed:"Hazard triangles on a wet shoulder. A dock door with the red light on. A reefer display reading two degrees too warm.",
   obj:['The catch','A row of cards with one knocked out of line, lifted and put right.']},
  {n:'06',stage:'Collect',word:'paperwork.',broker:'paperwork',proof:'POD at the dock, read and filed.',
   fast:['BOLs','PODs','seal numbers','lumper receipts','scale tickets','accessorials','signatures','invoices'],
-  lines:["Chain knows the POD is the paycheck.","Chain knows the seal number matters.","Chain knows lumper receipts go missing."],
+  lines:["Autopilot knows the POD is the paycheck.","Autopilot knows the seal number matters.","Autopilot knows lumper receipts go missing."],
   seed:"A clipboard on a dock plate. A phone photographing a BOL. A seal on trailer doors, close enough to read.",
   obj:['The stack','A clean stack of cards, squared up, the top one gold: closed out.']},
 ];
@@ -224,16 +224,16 @@ const STAGE_WORDS={ '01':'sourcing','02':'booking','03':'tracking','04':'communi
 /* word bank rows */
 document.getElementById('bankRows').innerHTML=BANK.map(b=>`
  <div class="brow">
-  <div><div class="st">${b.n} · ${b.stage}</div><div class="wd">Chain knows<br><span class="tile">${b.word}</span></div>
+  <div><div class="st">${b.n} · ${b.stage}</div><div class="wd">Autopilot knows<br><span class="tile">${b.word}</span></div>
    <div class="alt">Stage word: <b>${STAGE_WORDS[b.n]}</b><br>Broker-speak: <b>${b.broker}</b></div></div>
   <div><h4>Specifics · the fast gear</h4><div class="chips">${b.fast.map(f=>`<span>${f}</span>`).join('')}</div></div>
   <div><h4>Lines</h4><ul class="lines">${b.lines.map(l=>`<li>${l}</li>`).join('')}</ul></div>
   <div class="seed"><b>Image seeds</b><p>${b.seed}</p><b>Card object · ${b.obj[0]}</b><p>${b.obj[1]}</p></div>
  </div>`).join('')+`
  <div class="brow">
-  <div><div class="st">The landing</div><div class="wd">Chain knows<br><span class="tile">freight.</span></div></div>
+  <div><div class="st">The landing</div><div class="wd">Autopilot knows<br><span class="tile">freight.</span></div></div>
   <div><h4>Why it lands</h4><p style="font-size:12.5px">Six stages add up to the whole life of a load. "Freight" is the sum, so it should arrive differently from the other words: bigger, slower, last.</p></div>
-  <div><h4>Lines</h4><ul class="lines"><li>Chain knows freight.</li><li>All six. Every load.</li><li>Chain knows freight. Your team knows people.</li></ul></div>
+  <div><h4>Lines</h4><ul class="lines"><li>Autopilot knows freight.</li><li>All six. Every load.</li><li>Autopilot knows freight. Your team knows people.</li></ul></div>
   <div class="seed"><b>Card object · The mark</b><p>All the cards come together into the two-card logo. Every study above can end here.</p></div>
  </div>`;
 
@@ -258,7 +258,7 @@ const SIX=BANK.map(b=>b.word);
 /* A · reel */
 async function reel(cv,r){
   const W=[...FAST,...SIX,'freight.'],N=W.length,TH=360/N,R=24;
-  mk('div','rl-h h','Chain knows',cv);
+  mk('div','rl-h h','Autopilot knows',cv);
   const vp=mk('div','rl-vp',null,cv),ring=mk('div','rl-ring',null,vp);
   W.forEach((w,i)=>{mk('div','rl-face',w,ring).style.transform=`rotateX(${i*TH}deg) translateZ(${R}cqw)`;});
   mk('div','rl-fade',null,cv);
@@ -283,7 +283,7 @@ async function reel(cv,r){
 async function three(cv,r){
   const W=['communication.','booking.','tracking.','freight.'],CAP=['One thread per load. Autopilot answers.','Your carriers first, inside your rates.','Check calls, ETAs and the POD, handled.','All three. Every load.'];
   const N=8,TH=360/N,R=13;
-  mk('div','rl-h h','Chain knows',cv);
+  mk('div','rl-h h','Autopilot knows',cv);
   const vp=mk('div','rl-vp',null,cv),ring=mk('div','rl-ring',null,vp);
   for(let i=0;i<N;i++)mk('div','rl-face',W[i%4],ring).style.transform=`rotateX(${i*TH}deg) translateZ(${R}cqw)`;
   const fade=mk('div','rl-fade',null,cv);fade.style.background='linear-gradient(180deg,var(--deep) 14%,rgba(44,20,34,.6) 32%,rgba(44,20,34,0) 41%,rgba(44,20,34,0) 59%,rgba(44,20,34,.6) 68%,var(--deep) 86%)';
@@ -301,9 +301,9 @@ async function three(cv,r){
 /* B · carousel */
 async function carousel(cv,r){
   const W=[...SIX,'freight.'],N=W.length,TH=360/N,R=27,L=21;
-  mk('div','cr-h h','Chain knows',cv);
+  mk('div','cr-h h','Autopilot knows',cv);
   const vp=mk('div','cr-vp',null,cv),ring=mk('div','cr-ring',null,vp);
-  W.forEach((w,i)=>{const c=mk('div','k t',`<i>${i<6?'Chain knows · '+BANK[i].n:'All six'}</i><b>${w}</b>`,ring);c.style.setProperty('--L',L+'cqw');c.style.transform=`rotateY(${i*TH}deg) translateZ(${R}cqw)`;});
+  W.forEach((w,i)=>{const c=mk('div','k t',`<i>${i<6?'Autopilot knows · '+BANK[i].n:'All six'}</i><b>${w}</b>`,ring);c.style.setProperty('--L',L+'cqw');c.style.transform=`rotateY(${i*TH}deg) translateZ(${R}cqw)`;});
   const cap=mk('div','cap','',cv,'left:0;right:0;text-align:center;top:44.6cqw;opacity:0');
   const rot=(i,s=1)=>`translateZ(${-R}cqw) rotateY(${-i*TH}deg) scale(${s})`;
   let cur=-3;const spin=(to,o,s=1)=>{const a=r.go(ring,[{transform:rot(cur)},{transform:rot(to,s)}],o);cur=to;return a;};
@@ -324,7 +324,7 @@ async function carousel(cv,r){
 /* C · sum */
 async function sum(cv,r){
   const L=24,GAP=2.5;
-  mk('div','sm-h h','Chain knows',cv);
+  mk('div','sm-h h','Autopilot knows',cv);
   const wrap=mk('div','sm-wrap',null,cv),tile=mk('span','tile sm-tile','',wrap,'opacity:0');
   const cap=mk('div','cap','',cv,'left:6.2cqw;top:33.4cqw');
   const iso=mk('div','sm-iso',null,cv);
