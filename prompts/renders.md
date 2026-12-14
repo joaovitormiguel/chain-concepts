@@ -35,3 +35,6 @@ All five are first takes, none re-rolled. They are placed in the Figma file (sec
 Stage photos, 4:5 2K, in `renders/stages/`: sourcing `2LloO9bCQAcj588xWPLs`, booking `mPxnIOfd5bDjiZzSKvUm`, tracking `iFRrrWlbrvLEZCm0YmOO`, documentation `Kyx7X5FxNlhTUbaVLIpf`.
 Isolated objects, 1:1 1K on white, cut out to `renders/things/`: truck `h3QDZ51zFRpD0VHXRWpD`, pallet `xIK6Tf91WfpbWxXOpuxP`, clipboard `10ApKxMMDdJmyljGPBcs`, phone `Gu2sovAKbHz4oVQEDalb`, padlock `KYe05xmrYJoeqvb9yx7E`, stopwatch `JWIeGt9SMPlKRXGlbD6N`, cone `M3kcOldI1Tnh0QIuIK1S`, pallet jack `d2PsBoNztVtc7nXtPsPr`.
 Full prompts are stored with each creation in OpenArt.
+
+## 2026-12-14 · brand touchpoints (nano-banana-2 image2image with the logo as reference, OpenArt "Personal Project")
+In `renders/brand/`: trailer `2ucuG3gHbZFi9a1CeVXz`, billboard `nOubCo8dmwrsM9njKx0b`, jacket `XBMGvrmSbrJ5Y9wBimhf`, cap `dU71o80uDPARA0gKeK8c`, cards `Z0dLr58VI3NGuDSby1Sc`, hardhat `VzcBwvzWBILKtRMJkdqc`, tape `TOOd6qb6JKFTxufMelZv`, booth `HIDvfOvbxLQw016kWc4i`, thermos `cBodlxACMfc2fgItCtJC`, poster `G1qDhYtB4x16Hd5tOAWA` (re-roll; first take `eN3b732fWtbD4Pf9DolD` doubled the word "knows"), tee `3nAPRXfRvoBNL6XpBVTz`, strap `MKOvWH8sbaHw2Jlpd9Z9`, lanyard `hpildLxosduGLqcR9d1M`. Logo reference upload id `ZfklDlR4wfQcwVe5oKOS`.

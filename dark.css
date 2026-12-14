@@ -8,3 +8,9 @@ html{background:#000!important;color:#eee!important}
 h1.display{font-size:clamp(36px,4.5vw,64px)!important;margin-top:8px!important}
 h2.display{font-size:clamp(28px,3vw,44px)!important}
 main .cols{display:none!important}
+
+html.embed,html.embed body{overflow:hidden;background:transparent!important}
+.embed header,.embed footer,.embed .bar,.embed .scrub,.embed .cols,.embed .study-head,.embed h2,.embed p,.embed #bank,.embed #objects,.embed .tag,.embed .replay{display:none!important}
+.embed .wrap{max-width:none!important;padding:0!important}
+.embed .stage{margin:0!important;border-radius:0!important;position:fixed!important;inset:0;width:100vw;height:100vh;aspect-ratio:auto!important;z-index:5}
+.embed .study{margin:0!important;padding:0!important;border:0!important}
