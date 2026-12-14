@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · Object flip</title><link rel="stylesheet" href="anim.css"><style>#row{left:0;top:0;width:1080px;height:1350px;display:flex;align-items:center;justify-content:center;font-size:92px;color:#1c0d14;line-height:1}#row>*{position:relative;flex:none;white-space:nowrap}#slot{height:400px}#slot img{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px;object-fit:contain}#fr{overflow:hidden;color:#c97a08}#lab{left:0;top:0;font:500 30px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1c0d14;width:400px;text-align:center}</style></head><body>
+<header><a href="index.html">← Chain concepts</a><span>Object flip</span></header>
+<div class="frame" id="frame"><div id="stage"><div class="fill" style="background:var(--dock)"></div><div id="row"><span>Chain knows</span><div id="slot"></div><span id="fr">&nbsp;freight.</span></div><div id="lab"></div><div id="mk"></div></div></div>
+<div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" value="0" step="1"><span id="clock">0.0s</span></div>
+<script src="anim.js"></script><script>
+const W=1080,H=1350;$('mk').innerHTML=MARK;
+const TH=[['truck','capacity'],['pallet','the count'],['clipboard','the paperwork'],['phone','the driver'],['padlock','the seal'],['stopwatch','detention'],['cone','the yard'],['jack','the dock']];
+const imgs=TH.map(([n])=>{const i=new Image();i.src='renders/things/'+n+'.png';i.onerror=()=>i.style.visibility='hidden';$('slot').appendChild(i);return i;});
+const fr=$('fr');const FW=fr.scrollWidth+4;const STEP=.44,T0=.5,T1=T0+STEP*TH.length;
+boot(6800,W,H,t=>{
+  const idx=Math.floor((t-T0)/STEP),loc=(t-T0)-idx*STEP,kc=E(p(t,T1,T1+.35));
+  $('slot').style.width=(t<T0?L(0,400,E(p(t,.15,.5))):L(400,0,kc))+'px';fr.style.width=L(0,FW,kc)+'px';
+  imgs.forEach((im,i)=>{const on=i===idx&&t<T1;im.style.opacity=on?1:0;if(on)im.style.transform=`rotate(${i%2?7:-7}deg) scale(${L(1.35,1,O(p(loc,0,.22)))})`;});
+  const sr=$('slot').getBoundingClientRect(),st=$('stage').getBoundingClientRect(),sc=st.width/W;
+  $('lab').textContent=idx>=0&&idx<TH.length?TH[idx][1]:'';$('lab').style.transform=`translate(${(sr.left-st.left)/sc+(sr.width/sc-400)/2}px,900px)`;$('lab').style.opacity=t>=T0&&t<T1?1:0;
+  $('row').style.transform=`translateY(${L(0,-70,E(p(t,T1+.3,T1+.65)))}px)`;
+  markAt($('mk'),540,880,.55*O(p(t,T1+.4,T1+.75))*(1-E(p(t,6.4,6.7))));
+});
+</script></body></html>

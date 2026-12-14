@@ -30,3 +30,8 @@ The lock was re-rolled once (prompt `objects/02-lock-v2.txt`, history ID EvNKipP
 ## Key visuals
 
 All five are first takes, none re-rolled. They are placed in the Figma file (section `06 · Imagery`, and frame A behind the route 04 feed post) and in `../index.html`.
+
+## 2026-12-14 · stage photos and 3D objects (nano-banana-2, OpenArt "Personal Project")
+Stage photos, 4:5 2K, in `renders/stages/`: sourcing `2LloO9bCQAcj588xWPLs`, booking `mPxnIOfd5bDjiZzSKvUm`, tracking `iFRrrWlbrvLEZCm0YmOO`, documentation `Kyx7X5FxNlhTUbaVLIpf`.
+Isolated objects, 1:1 1K on white, cut out to `renders/things/`: truck `h3QDZ51zFRpD0VHXRWpD`, pallet `xIK6Tf91WfpbWxXOpuxP`, clipboard `10ApKxMMDdJmyljGPBcs`, phone `Gu2sovAKbHz4oVQEDalb`, padlock `KYe05xmrYJoeqvb9yx7E`, stopwatch `JWIeGt9SMPlKRXGlbD6N`, cone `M3kcOldI1Tnh0QIuIK1S`, pallet jack `d2PsBoNztVtc7nXtPsPr`.
+Full prompts are stored with each creation in OpenArt.
