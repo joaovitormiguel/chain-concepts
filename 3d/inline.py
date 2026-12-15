@@ -7,14 +7,20 @@ SRC, DST = sys.argv[1], sys.argv[2]
 FPS, STEP, T0, D = 30, 2.0, 1.0, .55
 WORDS = ['capacity.', 'the count.', 'the paperwork.', 'the driver.', 'the seal.', 'detention.', 'the yard.', 'the dock.', 'freight.']
 # resting width of each object in the 640 px render, plus breathing room
-SLOT = [470, 400, 250, 190, 290, 270, 330, 350, 320]
+# alpha bounds of each object at rest in the 640 px render (x0, y0, x1, y1), measured from the frames
+BOX = [(78, 240, 532, 539), (126, 245, 513, 545), (216, 143, 441, 499), (239, 142, 405, 498), (189, 150, 457, 507),
+       (198, 143, 448, 495), (164, 206, 470, 532), (145, 121, 468, 533), (170, 198, 470, 496)]
+SLOT = [b[2] - b[0] + 30 for b in BOX]
+CXO = [(b[0] + b[2]) / 2 for b in BOX]     # object's visual centre inside its render
+CYO = [(b[1] + b[3]) / 2 for b in BOX]
 N = len(WORDS)
 END = T0 + N * STEP + 2.0
 FRAMES = round(END * FPS)
 A, B = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, FRAMES)
 W, H, SIZE, GAP, BAND, ROLL = 1920, 1080, 92, 26, 130, 170
 BG = (66, 31, 48)
-BASE = H // 2 + 32
+BASE = H // 2 + 32          # cap height 65, so the caps are centred on H/2
+MID = H // 2
 AV = '/System/Library/Fonts/Avenir Next.ttc'
 F_REG, F_BOLD = ImageFont.truetype(AV, SIZE, index=5), ImageFont.truetype(AV, SIZE, index=0)
 CREAM, GOLD = (253, 243, 226), (244, 169, 64)
@@ -61,7 +67,7 @@ for f in range(A, B + 1):
     if not os.path.exists(src):
         continue
     t = f / FPS
-    wnow, slot, bulge, offs = WS[0].width, SLOT[0], 0, []
+    wnow, slot, cxo, cyo, offs = WS[0].width, SLOT[0], CXO[0], CYO[0], []
     for i in range(N):
         a = T0 + i * STEP
         kin = E3(p(t, a - D, a + D)) if i else E3(p(t, a - D, a))
@@ -69,9 +75,9 @@ for f in range(A, B + 1):
         if i:
             wnow += (WS[i].width - wnow) * kin
             slot += (SLOT[i] - slot) * kin
-            bulge = max(bulge, math.sin(math.pi * kin))
+            cxo += (CXO[i] - cxo) * kin
+            cyo += (CYO[i] - cyo) * kin
         offs.append((1 - kin) * ROLL - kout * ROLL)
-    slot += 90 * bulge                      # room for the object while it turns
     total = CK.width + GAP + slot + GAP + wnow
     x0 = (W - total) / 2
     cx = x0 + CK.width + GAP + slot / 2
@@ -92,7 +98,7 @@ for f in range(A, B + 1):
             band = Image.alpha_composite(band, tmp)
     layer.alpha_composite(band, (0, BASE - 100))
     obj = Image.open(src).convert('RGBA')
-    layer.alpha_composite(obj, (round(cx - obj.width / 2), H // 2 - obj.height // 2 + 10))
+    layer.alpha_composite(obj, (round(cx - cxo), round(MID - cyo)))
     fade = p(t, .15, .6)
     if fade < 1:
         layer.putalpha(layer.getchannel('A').point(lambda v: int(v * fade)))
