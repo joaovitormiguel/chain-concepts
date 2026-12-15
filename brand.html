@@ -59,7 +59,7 @@ iframe{border:0;width:100%;height:100%;display:block;position:absolute;inset:0}
 
 /* objects */
 .obj{grid-template-columns:repeat(4,1fr)}
-.obj .m{aspect-ratio:1}.obj canvas{width:100%;height:100%;padding:11% 11% 16%;cursor:grab;touch-action:pan-y}canvas[data-m]{aspect-ratio:1;display:block}
+.obj .m{aspect-ratio:1}.obj img{width:100%;height:100%;object-fit:contain;padding:17% 17% 22%}
 .obj span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:600;font-size:clamp(13px,1.3vw,19px);letter-spacing:-.03em}
 .obj span i{font-style:normal;font-weight:700}
 
@@ -123,7 +123,7 @@ iframe{border:0;width:100%;height:100%;display:block;position:absolute;inset:0}
 .ads{grid-template-columns:1.91fr 1fr}
 .ad{position:relative;overflow:hidden}
 .li{aspect-ratio:1.91/1}.li .h{position:absolute;left:5%;top:12%;font-size:clamp(28px,4.4vw,66px)}.li .lg{position:absolute;left:5%;bottom:10%;width:16%}
-.li .ob{position:absolute;right:2%;top:9%;height:82%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.li img.ob{position:absolute;right:2%;top:6%;height:88%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
 .bn{display:grid;grid-template-columns:300fr 160fr;gap:var(--g);align-content:space-between}
 .b300{aspect-ratio:300/250}.b160{aspect-ratio:160/600;grid-row:span 2}.b300b{aspect-ratio:300/250}
 .lead{aspect-ratio:728/90;display:flex;align-items:center;justify-content:space-between;padding:0 3%}.lead .big{font-size:clamp(16px,2.6vw,40px)}.lead img{height:44%}.lead .cta{background:var(--ink);color:var(--tint);border-radius:99px;padding:.5em 1.2em;font-size:clamp(10px,1.2vw,17px);font-weight:600}
@@ -205,14 +205,14 @@ iframe{border:0;width:100%;height:100%;display:block;position:absolute;inset:0}
 
 <h2>Objects</h2>
 <div class="g obj">
-<div class="m tint"><canvas data-m="truck"></canvas><span>Autopilot knows <i>capacity.</i></span></div>
-<div class="m gold"><canvas data-m="pallet"></canvas><span>Autopilot knows <i>the count.</i></span></div>
-<div class="m plum"><canvas data-m="clipboard"></canvas><span>Autopilot knows <i class="y">the paperwork.</i></span></div>
-<div class="m tint"><canvas data-m="phone"></canvas><span>Autopilot knows <i>the driver.</i></span></div>
-<div class="m plum"><canvas data-m="padlock"></canvas><span>Autopilot knows <i class="y">the seal.</i></span></div>
-<div class="m tint"><canvas data-m="stopwatch"></canvas><span>Autopilot knows <i>detention.</i></span></div>
-<div class="m gold"><canvas data-m="cone"></canvas><span>Autopilot knows <i>the yard.</i></span></div>
-<div class="m tint"><canvas data-m="jack"></canvas><span>Autopilot knows <i>the dock.</i></span></div>
+<div class="m tint"><img src="renders/objects/truck.png" alt=""><span>Autopilot knows <i>capacity.</i></span></div>
+<div class="m gold"><img src="renders/objects/pallet.png" alt=""><span>Autopilot knows <i>the count.</i></span></div>
+<div class="m plum"><img src="renders/objects/clipboard.png" alt=""><span>Autopilot knows <i class="y">the paperwork.</i></span></div>
+<div class="m tint"><img src="renders/objects/phone.png" alt=""><span>Autopilot knows <i>the driver.</i></span></div>
+<div class="m plum"><img src="renders/objects/padlock.png" alt=""><span>Autopilot knows <i class="y">the seal.</i></span></div>
+<div class="m tint"><img src="renders/objects/stopwatch.png" alt=""><span>Autopilot knows <i>detention.</i></span></div>
+<div class="m gold"><img src="renders/objects/cone.png" alt=""><span>Autopilot knows <i>the yard.</i></span></div>
+<div class="m tint"><img src="renders/objects/jack.png" alt=""><span>Autopilot knows <i>the dock.</i></span></div>
 </div>
 
 <h2>Photography</h2>
@@ -268,26 +268,26 @@ iframe{border:0;width:100%;height:100%;display:block;position:absolute;inset:0}
 
 <h2>Social</h2>
 <div class="m soc"><div class="rail">
-<div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art plum"><div class="h" style="top:20px;color:var(--tint)">Autopilot knows<br><span class="y">the count.</span></div><canvas data-m="pallet" style="position:absolute;width:86%;left:7%;bottom:8%"></canvas></div><div class="ft">♡ ◯ ➤</div></div>
+<div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art plum"><div class="h" style="top:20px;color:var(--tint)">Autopilot knows<br><span class="y">the count.</span></div><img src="renders/objects/pallet.png" style="position:absolute;width:86%;left:7%;bottom:8%" alt=""></div><div class="ft">♡ ◯ ➤</div></div>
 <div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art"><img class="ph" src="renders/A-dock-214am.jpg" alt=""><div class="sc"></div><div class="h" style="top:20px;color:var(--tint)">2:14 AM.<br><span class="y">Handled.</span></div><img class="lg" src="logo-light.svg" alt=""></div><div class="ft">♡ ◯ ➤</div></div>
 <div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art gold"><div class="h" style="top:20px;font-size:108px;letter-spacing:-.06em">85%</div><div class="h" style="top:132px;font-size:22px">of tracking,<br>touchless.</div><div class="s" style="bottom:52px">Check calls made, logged and followed up without a rep picking up the phone.</div><img class="lg" src="logo.svg" alt=""></div><div class="ft">♡ ◯ ➤</div></div>
 <div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art"><img class="ph" src="renders/E-dock-conversation.jpg" style="object-position:50% 20%" alt=""><div class="sc" style="background:linear-gradient(180deg,rgba(28,13,20,0) 45%,rgba(28,13,20,.92) 80%)"></div><div class="h" style="bottom:50px;color:var(--tint);font-size:22px">Autopilot knows freight.<br><span class="y">Your team knows people.</span></div><img class="lg" src="logo-light.svg" alt=""></div><div class="ft">♡ ◯ ➤</div></div>
-<div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art tint"><div class="h" style="top:20px">Autopilot knows<br><span style="color:#c97a08">detention.</span></div><canvas data-m="stopwatch" style="position:absolute;width:74%;left:13%;bottom:9%"></canvas></div><div class="ft">♡ ◯ ➤</div></div>
+<div class="post"><div class="hd"><img src="mark.svg" alt="">trychain<i>···</i></div><div class="art tint"><div class="h" style="top:20px">Autopilot knows<br><span style="color:#c97a08">detention.</span></div><img src="renders/objects/stopwatch.png" style="position:absolute;width:74%;left:13%;bottom:9%" alt=""></div><div class="ft">♡ ◯ ➤</div></div>
 </div></div>
 <div class="g phones">
 <div class="m deep cen"><div class="phone"><div class="top"><i class="on"></i><i></i><i></i></div><div class="id"><img src="mark.svg" alt="">trychain</div><img class="ph" src="renders/B-cab-214am.jpg" alt=""><div class="art" style="position:absolute;inset:0"><div class="sc"></div></div><div class="h" style="bottom:66px">Autopilot knows<br><span class="y">the driver.</span></div><div class="cta">See it run a load</div></div></div>
-<div class="m gold cen"><div class="phone" style="background:var(--plum)"><div class="top"><i class="on"></i><i class="on"></i><i></i></div><div class="id"><img src="mark.svg" alt="">trychain</div><canvas data-m="clipboard" style="position:absolute;width:80%;left:10%;top:45%"></canvas><div class="h" style="top:62px">Autopilot knows<br><span class="y">the paperwork.</span></div><div class="cta">See it run a load</div></div></div>
+<div class="m gold cen"><div class="phone" style="background:var(--plum)"><div class="top"><i class="on"></i><i class="on"></i><i></i></div><div class="id"><img src="mark.svg" alt="">trychain</div><img src="renders/objects/clipboard.png" style="position:absolute;width:80%;left:10%;top:45%" alt=""><div class="h" style="top:62px">Autopilot knows<br><span class="y">the paperwork.</span></div><div class="cta">See it run a load</div></div></div>
 <div class="m plum cen"><div class="phone" style="background:var(--tint);color:var(--ink)"><div class="top"><i class="on" style="background:var(--ink)"></i><i class="on" style="background:var(--ink)"></i><i class="on" style="background:var(--ink)"></i></div><div class="id"><img src="mark.svg" alt="">trychain</div><div class="h" style="top:20%;font-size:clamp(40px,5.2vw,74px);letter-spacing:-.06em;line-height:.9">45<br>days.</div><div class="h" style="top:60%;font-size:clamp(13px,1.3vw,18px);letter-spacing:-.02em;line-height:1.25">From kickoff to live on your SOPs, your data.</div><div class="cta" style="background:var(--ink);color:var(--tint)">Book a demo</div></div></div>
 <div class="m tint cen"><div class="phone"><div class="top"><i class="on"></i><i></i><i></i></div><div class="id"><img src="mark.svg" alt="">trychain</div><img class="ph" src="renders/stages/tracking.jpg" alt=""><div class="art" style="position:absolute;inset:0"><div class="sc"></div></div><div class="h" style="bottom:66px">Autopilot knows<br><span class="y">the lane.</span></div><div class="cta">See it run a load</div></div></div>
 </div>
 
 <h2>Advertising</h2>
 <div class="g ads">
-<div style="display:flex;flex-direction:column;gap:var(--g)"><div class="m ad li plum" style="margin:0"><div class="h big" style="color:var(--tint)">Autopilot knows<br><span class="y">capacity.</span></div><canvas class="ob" data-m="truck"></canvas><img class="lg" src="logo-light.svg" alt=""></div><div class="m ad" style="margin:0;flex:1;min-height:180px"><img class="ph" src="renders/A-dock-214am.jpg" style="position:absolute;inset:0;object-position:50% 45%" alt=""><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,20,.85),rgba(28,13,20,0) 65%)"></div><div class="big" style="position:absolute;left:5%;top:50%;transform:translateY(-50%);font-size:clamp(24px,3.6vw,54px);color:var(--tint)">2:14 AM.<br><span class="y">Handled.</span></div><img src="logo-light.svg" style="position:absolute;right:4%;bottom:12%;width:14%" alt=""></div></div>
+<div style="display:flex;flex-direction:column;gap:var(--g)"><div class="m ad li plum" style="margin:0"><div class="h big" style="color:var(--tint)">Autopilot knows<br><span class="y">capacity.</span></div><img class="ob" src="renders/objects/truck.png" alt=""><img class="lg" src="logo-light.svg" alt=""></div><div class="m ad" style="margin:0;flex:1;min-height:180px"><img class="ph" src="renders/A-dock-214am.jpg" style="position:absolute;inset:0;object-position:50% 45%" alt=""><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,20,.85),rgba(28,13,20,0) 65%)"></div><div class="big" style="position:absolute;left:5%;top:50%;transform:translateY(-50%);font-size:clamp(24px,3.6vw,54px);color:var(--tint)">2:14 AM.<br><span class="y">Handled.</span></div><img src="logo-light.svg" style="position:absolute;right:4%;bottom:12%;width:14%" alt=""></div></div>
 <div class="bn">
-<div class="m ad b300 gold"><div class="big" style="position:absolute;left:8%;top:9%;font-size:clamp(18px,2.4vw,36px)">Autopilot knows<br>the seal.</div><canvas data-m="padlock" style="position:absolute;right:2%;bottom:2%;width:56%"></canvas><img src="logo.svg" style="position:absolute;left:8%;bottom:9%;width:28%" alt=""></div>
+<div class="m ad b300 gold"><div class="big" style="position:absolute;left:8%;top:9%;font-size:clamp(18px,2.4vw,36px)">Autopilot knows<br>the seal.</div><img src="renders/objects/padlock.png" style="position:absolute;right:2%;bottom:2%;width:56%" alt=""><img src="logo.svg" style="position:absolute;left:8%;bottom:9%;width:28%" alt=""></div>
 <div class="m ad b160"><img class="ph" src="renders/stages/booking.jpg" alt=""><div style="position:absolute;inset:0;background:linear-gradient(rgba(28,13,20,.8),rgba(28,13,20,0) 50%,rgba(28,13,20,.8))"></div><div class="big" style="position:absolute;left:12%;top:4%;font-size:clamp(15px,1.8vw,27px);color:var(--tint)">Autopilot<br>knows<br><span class="y">the<br>hookup.</span></div><img src="mark.svg" style="position:absolute;left:12%;bottom:4%;width:26%;border-radius:22%" alt=""></div>
-<div class="m ad b300b tint"><div class="big" style="position:absolute;left:8%;top:9%;font-size:clamp(18px,2.4vw,36px)">Autopilot knows<br><span style="color:#c97a08">the yard.</span></div><canvas data-m="cone" style="position:absolute;right:4%;bottom:4%;width:50%"></canvas><img src="logo.svg" style="position:absolute;left:8%;bottom:9%;width:28%" alt=""></div>
+<div class="m ad b300b tint"><div class="big" style="position:absolute;left:8%;top:9%;font-size:clamp(18px,2.4vw,36px)">Autopilot knows<br><span style="color:#c97a08">the yard.</span></div><img src="renders/objects/cone.png" style="position:absolute;right:4%;bottom:4%;width:50%" alt=""><img src="logo.svg" style="position:absolute;left:8%;bottom:9%;width:28%" alt=""></div>
 </div>
 </div>
 <div class="m lead gold"><img src="logo.svg" alt=""><span class="big">Autopilot knows freight. Your team knows people.</span><span class="cta">See it run a load</span></div>
@@ -323,43 +323,4 @@ iframe{border:0;width:100%;height:100%;display:block;position:absolute;inset:0}
 </div>
 
 <div class="m end deep cen" style="margin-top:56px"><img src="mark.svg" style="border-radius:22%" alt=""><div class="big">Autopilot knows <span class="y">freight.</span></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-// The objects are real models (built in Blender, models/*.glb). One renderer draws them into every canvas[data-m].
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const R=Math.PI/180,PX=720,POSE={truck:[38,10,1.12],pallet:[35,14,.86],clipboard:[-24,6,1.05],phone:[-26,6,1.05],padlock:[-26,6,1],stopwatch:[-24,6,1],cone:[-30,14,1.1],jack:[42,20,1.1]};
-const gl=document.createElement('canvas');gl.width=gl.height=PX;
-const rn=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:true,preserveDrawingBuffer:true});
-rn.toneMapping=THREE.ACESFilmicToneMapping;rn.toneMappingExposure=1.02;
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1,.1,50);cam.position.set(0,0,2.3/(2*Math.tan(10*R)));
-scene.environment=new THREE.PMREMGenerator(rn).fromScene(new RoomEnvironment(),.03).texture;scene.environmentIntensity=1.15;
-const key=new THREE.DirectionalLight(0xfff1dc,2.4);key.position.set(-3,5,6);scene.add(key);
-const rim=new THREE.DirectionalLight(0xf4a940,1.4);rim.position.set(4,2,-5);scene.add(rim);
-const ld=new GLTFLoader(),M={};
-await Promise.all(Object.keys(POSE).map(n=>ld.loadAsync('models/'+n+'.glb').then(g=>{
-  const m=g.scene,b=new THREE.Box3().setFromObject(m),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
-  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(POSE[n][2]*2/Math.max(s.y,Math.hypot(s.x,s.z)));
-  const tilt=new THREE.Group();tilt.add(piv);tilt.visible=false;scene.add(tilt);M[n]={tilt,piv};})));
-const items=[...document.querySelectorAll('canvas[data-m]')].map(c=>({c,n:c.dataset.m,live:!!c.closest('.obj'),uy:0,ux:0,seen:false,t0:0}));
-function draw(it,yawExtra=0){
-  const o=M[it.n],cs=getComputedStyle(it.c),w=it.c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(w<=0)return;
-  const px=Math.min(PX,Math.round(w*Math.min(2,devicePixelRatio||1)));if(it.c.width!==px){it.c.width=it.c.height=px;}
-  for(const k in M)M[k].tilt.visible=k===it.n;
-  o.piv.rotation.y=(POSE[it.n][0]+yawExtra+it.uy)*R;o.tilt.rotation.x=(POSE[it.n][1]+it.ux)*R;
-  rn.render(scene,cam);const x=it.c.getContext('2d');x.clearRect(0,0,px,px);x.drawImage(gl,0,0,px,px);
-}
-items.forEach(it=>draw(it));
-addEventListener('resize',()=>items.forEach(it=>draw(it)));
-// the eight in the Objects section turn slowly while on screen, and can be dragged
-const io=new IntersectionObserver(es=>es.forEach(e=>{const it=items.find(i=>i.c===e.target);it.seen=e.isIntersecting;}));
-items.filter(i=>i.live).forEach(it=>{io.observe(it.c);let d=null;
-  it.c.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,it.uy,it.ux];it.c.setPointerCapture(e.pointerId);});
-  it.c.addEventListener('pointermove',e=>{if(!d)return;it.uy=d[2]+(e.clientX-d[0])*.7;it.ux=Math.max(-60,Math.min(60,d[3]+(e.clientY-d[1])*.4));});
-  it.c.addEventListener('pointerup',()=>{d=null;});
-  it.c.addEventListener('dblclick',()=>{it.uy=it.ux=0;});});
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.includes('shot');
-(function tick(now){if(!still)items.forEach(it=>{if(it.live&&it.seen)draw(it,now/1000*14);});requestAnimationFrame(tick);})(0);
-</script>
 </body></html>
