@@ -62,7 +62,7 @@ label.sp{display:flex;gap:8px;align-items:center;margin:0 0 18px}
       <div id="heroGold" class="goldg" style="left:0;top:0;width:100%;height:100%"></div>
       <div id="heroText">Autopilot knows</div>
     </div>
-    <svg id="mark" viewBox="0 0 1080 1350"><mask id="mm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350"><rect width="1080" height="1350" fill="#fff"/><rect id="mf" x="-49.2" y="-65.6" width="98.4" height="131.2" rx="20.5" fill="#000" stroke="#000" stroke-width="22"/></mask><rect id="pb" x="-49.2" y="-65.6" width="98.4" height="131.2" rx="20.5" fill="#1c0d14" mask="url(#mm)"/><rect id="pf" x="-49.2" y="-65.6" width="98.4" height="131.2" rx="20.5" fill="#1c0d14"/></svg>
+    <svg id="mark" viewBox="0 0 1080 1350"><path id="pb" fill="#1c0d14" d="M29.5349 35.7275C32.5019 33.6502 36.5909 34.3712 38.6686 37.3379L45.9811 47.7812L35.4792 55.1367C32.5121 57.2144 31.7912 61.3033 33.8688 64.2705L43.1081 77.4658L38.5681 80.6455C35.6009 82.7231 31.511 82.0022 29.4333 79.0351L12.8806 55.3955C10.803 52.4283 11.5238 48.3384 14.4909 46.2607L29.5349 35.7275Z"/><path id="pf" fill="#1c0d14" d="M38.6953 65.3609C36.6176 62.3937 37.3388 58.304 40.306 56.2263L55.3492 45.6929C58.3164 43.6153 62.4061 44.3364 64.4838 47.3036L81.0363 70.943C83.1139 73.9102 82.3928 77.9999 79.4256 80.0775L64.3823 90.611C61.4151 92.6886 57.3255 91.9675 55.2478 89.0003L38.6953 65.3609Z"/></svg>
     <div id="endText">Autopilot knows <b>freight.</b></div>
   </div></div>
   <div class="ctl"><button id="play">Pause</button><input id="scrub" type="range" min="0" max="10600" value="0" step="1"><span id="clock">0.0s</span></div>
@@ -88,7 +88,7 @@ const sideEls=SIDES.map(s=>{const d=document.createElement('div');d.className='c
 const box=(el,x,y,w,h,r,rot,sc=1)=>{el.style.width=w+'px';el.style.height=h+'px';el.style.borderRadius=r+'px';el.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${rot}deg) scale(${sc})`;};
 const circ=(el,x,y,R)=>{el.style.transform=`translate(${x}px,${y}px) scale(${R/50})`;el.style.opacity=R>0?1:0;};
 // front card of the mark, measured from the logo SVG (tile 300px at 390,525)
-const CW=98.4,CH=131.2,CR=20.5,FX=577.1,FY=738;
+const CW=98.4,CH=131.2,CR=20.5,MK=300/95.7961;
 function render(ms){const t=ms/1000;
   const k1=E(p(t,.7,1.2));
   $('tileBg').style.transform=`scale(${L(1,5.4,k1)})`;$('tileBg').style.opacity=t<8.9?1:0;
@@ -116,9 +116,11 @@ function render(ms){const t=ms/1000;
   sideEls.forEach((el,j)=>{const S=SIDES[j],a=7.55+j*.025,k=E(p(t,a,a+.4))*(1-E(p(t,8.5,8.85))),fx=540+(S.x-540)*2.6,fy=675+(S.y-675)*2.6;
     box(el,L(fx,S.x,k),L(fy,S.y,k),S.w,S.h,30,S.rot);el.style.opacity=t>=7.53&&t<8.86?1:0;});
   circ($('flood4'),540,675,L(0,1150,k6));
-  {const BX=497,BY=707,m=t<5?E(p(t,.2,.7)):1-E(p(t,9.0,9.4)),sc=t<5?1:O(p(t,8.85,9.1)),on=(t<.7||t>=8.85)?1:0;
-   const fx=L(FX,540,m),fy=L(FY,675,m),tf=`translate(${fx} ${fy}) rotate(-35) scale(${Math.max(sc,.001)})`;
-   $('pf').setAttribute('transform',tf);$('mf').setAttribute('transform',tf);$('pb').setAttribute('transform',`translate(${L(BX,540,m)} ${L(BY,675,m)}) rotate(-35) scale(${Math.max(sc,.001)})`);
+  {const m=t<5?E(p(t,.2,.7)):1-E(p(t,9.0,9.4)),sc=t<5?1:O(p(t,8.85,9.1)),on=(t<.7||t>=8.85)?1:0;
+   // the real logo paths; each card moves from its place in the tile to the centre and back
+   const card=(id,cx,cy)=>{const X=390+cx*MK,Y=525+(cy-16.2)*MK;
+     $(id).setAttribute('transform',`translate(${L(X,540,m)} ${L(Y,675,m)}) scale(${MK*Math.max(sc,.001)}) translate(${-cx} ${-cy})`);};
+   card('pf',59.86,68.15);card('pb',34.05,58.2);
    $('mark').style.opacity=on;}
   const hero=$('hero');box(hero,h.x,h.y,h.w,h.h,h.r,h.rot);hero.style.opacity=heroOp;
   $('heroText').style.opacity=txt;heroImgs.style.opacity=img;$('heroGold').style.opacity=gold;
