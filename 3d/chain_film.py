@@ -780,6 +780,26 @@ elif MODE == 'cutout':
             o.scale = (k, k, k)
         r.filepath = os.path.join(out, n + '.png')
         bpy.ops.render.render(write_still=True)
+elif MODE == 'flat':
+    # objects only, transparent, fixed camera: for the inline layout on a flat colour
+    animate()
+    out, a, b = ARGS[1], int(ARGS[2]), int(ARGS[3])
+    cam.animation_data_clear()
+    cam_d.animation_data_clear()
+    floor.hide_render = True
+    r.film_transparent = True
+    cam_d.dof.use_dof = False
+    r.resolution_x = r.resolution_y = 640
+    cam_d.lens = 85
+    target.z = 1.0
+    place_cam(8.6, 2.2)
+    for f in range(a, b + 1):
+        p = os.path.join(out, 'f%04d.png' % f)
+        if os.path.exists(p):
+            continue
+        scene.frame_set(f)
+        r.filepath = p
+        bpy.ops.render.render(write_still=True)
 elif MODE == 'blend':
     animate()
     bpy.ops.wm.save_as_mainfile(filepath=ARGS[1])
