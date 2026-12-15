@@ -78,7 +78,8 @@ const p=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),L=(a,b,k)=>a+(b-a)*k;
 const WORDS=['sourcing.','booking.','tracking.','communication.','exceptions.','documentation.','freight.'];
 const IMGS=[['renders/stages/sourcing.jpg','renders/objects/01-hand-crop.jpg'],['renders/stages/booking.jpg','renders/objects/02-lock-crop.jpg'],['renders/stages/tracking.jpg','renders/D-chevrons-bluehour.jpg'],['renders/B-cab-214am.jpg'],['renders/E-dock-conversation.jpg'],['renders/stages/documentation.jpg','renders/C-nightstand.jpg'],['renders/A-dock-214am.jpg']];
 const mk=([src,fb])=>{const i=new Image();if(fb)i.onerror=()=>{i.onerror=null;i.src=fb;};i.src=src;return i;};
-const SHAPES=[{w:380,h:500,r:44},{w:400,h:450,r:130},{w:360,h:520,r:36},{w:420,h:420,r:210},{w:380,h:500,r:64},{w:400,h:450,r:120},{w:400,h:540,r:44}];
+// one shape throughout: the mark's own card (3:4, same corner ratio), scaled up
+const SHAPES=Array(7).fill({w:390,h:520,r:81});
 const ROW=92;
 const heroImgs=$('heroImgs');const imgEls=IMGS.map(s=>{const i=mk(s);heroImgs.appendChild(i);return i;});
 const clip=$('listClip');const rows=[];for(let j=-1;j<14;j++){const d=document.createElement('div');d.className='row';d.textContent=WORDS[((j%7)+7)%7];clip.appendChild(d);rows.push({j,d});}

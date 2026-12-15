@@ -1,1 +1,9 @@
 .DS_Store
+
+# the spot: kept locally, not published
+spot.html
+posters/spot.jpg
+renders/film/spot.mp4
+renders/spot/
+prompts/spot/
+spot/
