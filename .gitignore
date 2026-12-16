@@ -1,9 +1,6 @@
 .DS_Store
 
-# the spot: kept locally, not published
-spot.html
-posters/spot.jpg
-renders/film/spot.mp4
+# the spot: working files kept locally (the film, its page and poster are published)
 renders/spot/
 prompts/spot/
 spot/
