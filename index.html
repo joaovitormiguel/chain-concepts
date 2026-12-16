@@ -64,6 +64,9 @@ iframe{border:0;width:100%;height:100%;display:block;position:absolute;inset:0}
 .obj span i{font-style:normal;font-weight:700}
 .obj .m{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.obj .m:focus{outline:0}.obj .m:focus-visible{outline:2px solid #fff;outline-offset:-3px}.obj .m.grab{cursor:grabbing}.obj img{pointer-events:none}
 .obj canvas{position:absolute;pointer-events:none;visibility:hidden}.obj .turning canvas{visibility:visible}.obj .turning img{visibility:hidden}
+/* a tile too narrow for the caption on one line stacks it, and the object makes room */
+.obj .m{container-type:inline-size}
+@container (max-width:219px){.obj img{padding:10% 15% 52px}.obj span{bottom:14px;line-height:1.2}.obj span i{display:block}}
 
 /* photo */
 .pho{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,21vw,300px)}
