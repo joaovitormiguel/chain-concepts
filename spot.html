@@ -1,4 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chain · The spot</title><link rel="stylesheet" href="anim.css"><style>.frame{margin-bottom:28px}.frame video{display:block;width:100%;height:100%;background:#000}</style></head><body>
 <header><a href="index.html">← Chain concepts</a><span>The spot</span></header>
-<div class="frame" style="--ar:2.388"><video poster="posters/spot-wide.jpg" src="renders/film/spot.mp4?v=3" autoplay muted loop playsinline onclick="this.paused?this.play():this.pause()"></video></div>
+<div class="frame" style="--ar:2.388"><video id="film" poster="posters/spot-wide.jpg" src="renders/film/spot.mp4?v=4" autoplay muted loop playsinline preload="auto"></video></div>
+<div class="ctl"><button id="play" aria-label="Play or pause the film">Pause</button><input id="scrub" type="range" min="0" max="381" value="0" step="1" aria-label="Scrub through the film, one frame per step"><span id="clock">0.0s</span></div>
+<script>/* play, pause, and scrub by frame. Space plays or pauses; the arrow keys step a frame while the slider has focus. */
+(function(){var FPS=24,v=document.getElementById('film'),b=document.getElementById('play'),sc=document.getElementById('scrub'),ck=document.getElementById('clock'),held=false,was=false;
+function frame(){return Math.min(+sc.max,Math.floor(v.currentTime*FPS+1e-3));}
+function show(){ck.textContent=v.currentTime.toFixed(1)+'s';if(!held)sc.value=frame();}
+function label(){b.textContent=v.paused?'Play':'Pause';}
+function go(f){v.currentTime=(f+.5)/FPS;ck.textContent=((f+.5)/FPS).toFixed(1)+'s';}
+v.addEventListener('loadedmetadata',function(){sc.max=Math.round(v.duration*FPS)-1;show();});
+v.addEventListener('play',label);v.addEventListener('pause',label);v.addEventListener('seeked',show);
+(function tick(){if(!v.paused)show();requestAnimationFrame(tick);})();
+function toggle(){v.paused?v.play():v.pause();}
+b.addEventListener('click',toggle);v.addEventListener('click',toggle);
+sc.addEventListener('pointerdown',function(){if(!held){held=true;was=!v.paused;v.pause();}});
+sc.addEventListener('input',function(){if(!held&&!v.paused)v.pause();go(+sc.value);});
+function release(){if(!held)return;held=false;if(was)v.play();}
+sc.addEventListener('pointerup',release);sc.addEventListener('pointercancel',release);sc.addEventListener('change',release);
+document.addEventListener('keydown',function(e){if(e.key===' '&&e.target!==b){e.preventDefault();toggle();}});
+label();show();})();</script>
 </body></html>
