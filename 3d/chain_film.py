@@ -2,6 +2,7 @@
 #   Blender -b --factory-startup -P chain_film.py -- still  <out_dir> <frame> [<frame> ...]   quick checks at reduced size
 #   Blender -b --factory-startup -P chain_film.py -- anim   <out_dir> <first> <last>         final frames, 1920x1080
 #   Blender -b --factory-startup -P chain_film.py -- cutout <out_dir>                         one transparent still per object
+#   Blender -b --factory-startup -P chain_film.py -- turn   <out_dir> <steps> [crop.json] [<name> ...]   a turntable of transparent stills per object
 #   Blender -b --factory-startup -P chain_film.py -- blend  <file.blend>                      save the scene
 import bpy, bmesh, math, sys, os, re, random
 from math import radians, sin, cos, pi
@@ -800,6 +801,40 @@ elif MODE == 'flat':
         scene.frame_set(f)
         r.filepath = p
         bpy.ops.render.render(write_still=True)
+elif MODE == 'turn':
+    # each object alone on a turntable, transparent: <out>/<name>/t%02d.png. Step 0 is the angle of the cutout still.
+    out, steps = ARGS[1], int(ARGS[2])
+    crop = {}
+    if len(ARGS) > 3 and ARGS[3].endswith('.json'):     # optional: per object, the square of the frame to keep and the size to render at
+        import json
+        crop = json.load(open(ARGS.pop(3)))
+    names = ARGS[3:] or [i[0] for i in ITEMS if i[0] != 'mark']
+    yaw0 = {i[0]: i[3] for i in ITEMS}
+    floor.hide_render = True
+    r.film_transparent = True
+    r.use_motion_blur = False
+    cam_d.dof.use_dof = False
+    r.resolution_x = r.resolution_y = 640
+    cam_d.lens = 85
+    target.z = 1.0
+    place_cam(8.6, 2.2)
+    for n in names:
+        os.makedirs(os.path.join(out, n), exist_ok=True)
+        for m_, o in roots.items():
+            k = o['k'] if m_ == n else 0
+            o.scale = (k, k, k)
+        if n in crop:
+            c = crop[n]
+            r.resolution_x = r.resolution_y = c['res']
+            r.use_border = r.use_crop_to_border = True
+            r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = c['x0'], c['x1'], 1 - c['y1'], 1 - c['y0']
+        for s_ in range(steps):
+            p = os.path.join(out, n, 't%02d.png' % s_)
+            if os.path.exists(p):
+                continue
+            roots[n].rotation_euler = (0, 0, radians(yaw0[n] + 360 * s_ / steps))
+            r.filepath = p
+            bpy.ops.render.render(write_still=True)
 elif MODE == 'blend':
     animate()
     bpy.ops.wm.save_as_mainfile(filepath=ARGS[1])
