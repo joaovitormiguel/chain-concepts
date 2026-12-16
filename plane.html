@@ -239,7 +239,7 @@ bind('dur','T',v=>(v/1000).toFixed(2)+' s');
 bind('morph','morph',v=>v?v+' ms':'cut');
 retime();drawGuides();applyLook();render(0);requestAnimationFrame(tick);
 // embeds can start on the mark and wait: plane.html?embed&paused, then toggle() from the page that holds it
-if(/[?&]paused\b/.test(location.search))state.playing=false;
+if(/[?&]paused\b/.test(location.search)){state.playing=false;state.g=230;render(state.g);}   // waits on the finished mark, past its fade-in
 window.toggle=()=>{state.playing=!state.playing;return state.playing;};
 </script>
 </body>
